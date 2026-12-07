@@ -4,13 +4,12 @@ Static website for SAS Tire & Auto (Elkhart, IN). Plain HTML, CSS and JavaScript
 
 ## Updating the website (shop owner)
 
-1. Open `/admin.html` on the website (for example `https://<your-site>/admin.html`).
-2. Sign in with a GitHub personal access token. The page explains how to create one:
-   a fine-grained token limited to this repository, with **Contents: Read and write**.
-3. Edit hours, specials, the announcement bar, services, prices and so on, then tap **Save & publish**.
-   The live site updates about a minute later.
+Use the **SAS Site Editor** desktop app (a Windows .exe, kept outside this repository).
+It asks for the editor password, then lets you edit specials, oil changes, hours, services,
+prices and more, preview the changes, and publish them. It confirms when the live site shows them.
 
-Everything editable lives in [`content.json`](content.json). You can also edit that file directly on GitHub.
+Everything editable lives in [`content.json`](content.json). `editor-key.json` holds the editor's
+GitHub key, locked with the editor password. Don't edit it by hand.
 
 ## Files
 
@@ -21,7 +20,6 @@ Everything editable lives in [`content.json`](content.json). You can also edit t
 | `tires.html`, `specials.html` | Old addresses that forward to that section of the home page |
 | `_src/` | Page source and shared header/footer. After changing layout, run `python _src/build.py` |
 | `content.json` | All shop details: phone, hours, locations, specials, services, prices |
-| `admin.html` | Owner editor that saves `content.json` to GitHub |
 | `assets/css/styles.css` | Styles |
 | `assets/js/main.js` | Renders `content.json`, open/closed badge, service tabs, Quick Quote |
 | `assets/img/` | Shop photos |

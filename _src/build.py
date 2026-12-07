@@ -11,7 +11,7 @@ specials.html addresses are written as tiny redirects to the matching home page 
 Run from the repository root:   python _src/build.py
 
 Shop details (phone, hours, specials, services...) are NOT here: they live in
-content.json and are edited through admin.html. Only run this after changing layout.
+content.json and are edited with the SAS Site Editor app. Only run this after changing layout.
 """
 import json
 import pathlib
