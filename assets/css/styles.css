@@ -279,6 +279,7 @@ p { margin: 0 0 1em; }
 .oil-badge { position: absolute; top: -12px; right: 1rem; background: var(--ink); color: var(--amber); font-family: var(--font-display); font-weight: 800; letter-spacing: .06em; padding: .2rem .65rem; border-radius: 6px; font-size: .95rem; }
 .oil-tier { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink); }
 .oil-price { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 2rem + 1.4vw, 3rem); line-height: 1; color: var(--ink); margin: .2rem 0 .5rem; }
+.oil-card .btn { max-width: 100%; white-space: normal; text-align: center; line-height: 1.15; }
 .section-light .oil-detail { font-size: .92rem; margin: 0 0 1.1rem; flex: 1; }
 .section-light .oil-detail-empty { color: #8a919c; }
 .oil-note { text-align: center; font-weight: 600; margin: 1.5rem auto 0; max-width: 700px; }
