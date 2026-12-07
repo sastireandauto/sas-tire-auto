@@ -149,10 +149,12 @@
       return '<button class="tab" role="tab" type="button" data-cat="' + esc(t.id) + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(t.label) + '<span class="count">' + n + "</span></button>";
     }).join(""));
     list("services", services.map(function (s, i) {
-      return '<article class="service-card reveal" style="--d:' + ((i % 4) * 0.07) + 's" data-cat="' + esc(s.category) + '">' +
+      // each card links to the quote form with this service already checked
+      return '<a class="service-card reveal" href="quote.html?service=' + encodeURIComponent(s.title) + '" style="--d:' + ((i % 4) * 0.07) + 's" data-cat="' + esc(s.category) + '" aria-label="Get a quote for ' + esc(s.title) + '">' +
         '<div class="service-icon">' + icon("s-" + (s.icon || "safety"), "") + "</div>" +
         "<h3>" + esc(s.title) + "</h3><p>" + esc(s.description) + "</p>" +
-        (catLabel[s.category] ? '<span class="service-cat">' + esc(catLabel[s.category]) + "</span>" : "") + "</article>";
+        '<span class="service-foot">' + (catLabel[s.category] ? '<span class="service-cat">' + esc(catLabel[s.category]) + "</span>" : "<span></span>") +
+        '<span class="service-go">Get a quote ' + icon("i-arrow") + "</span></span></a>";
     }).join(""));
 
     // specials
@@ -381,9 +383,27 @@
     });
 
     // "Claim this deal" on the Specials page links here with ?special=... to prefill the notes
-    var special = new URLSearchParams(location.search).get("special");
+    var params = new URLSearchParams(location.search);
+    var special = params.get("special");
     if (special) form.querySelector('[name="notes"]').value = "Special: " + special.slice(0, 120);
+    // A service card on the Services page links here with ?service=<title>: check it for them
+    var wanted = params.get("service");
+    var picked = null;
+    if (wanted) {
+      $$('input[name="service"]', form).forEach(function (inp) {
+        if (inp.value.toLowerCase() === wanted.toLowerCase()) { inp.checked = true; picked = inp; }
+      });
+    }
     update();
+    if (picked || special) {
+      var glowEl = picked ? picked.closest(".chip") : form.querySelector('[name="notes"]');
+      requestAnimationFrame(function () {
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+        glowEl.classList.add("is-flash");
+        setTimeout(function () { glowEl.classList.toggle("is-flash", false); }, 2400);
+        if (picked) status.textContent = picked.value + " is selected. Now pick your vehicle.";
+      });
+    }
   }
 
   /* ---------- header, nav ---------- */

@@ -324,6 +324,19 @@ p { margin: 0 0 1em; }
 .service-card h3 { color: var(--ink); margin-bottom: .35rem; }
 .service-card p { margin: 0; font-size: .96rem; }
 .service-cat { display: inline-block; margin-top: .9rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b07800; }
+a.service-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a.service-card p { flex: 1; }
+a.service-card:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+a.service-card:active { transform: translateY(-2px) scale(.99); }
+.service-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .9rem; }
+.service-foot .service-cat { margin-top: 0; }
+.service-go { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; font-size: .85rem; color: var(--ink); white-space: nowrap; opacity: .55; transition: opacity .25s, color .25s; }
+.service-go .ic { width: 1em; height: 1em; transition: transform .25s var(--ease); }
+a.service-card:hover .service-go, a.service-card:focus-visible .service-go { opacity: 1; color: #b07800; }
+a.service-card:hover .service-go .ic { transform: translateX(4px); }
+@media (hover: none) { .service-go { opacity: 1; color: #b07800; } }
+.chip.is-flash, .field textarea.is-flash { animation: chipFlash 1.2s var(--ease) 2; }
+@keyframes chipFlash { 0%, 100% { box-shadow: 0 0 0 3px rgba(245,184,46,.12); } 50% { box-shadow: 0 0 0 6px rgba(245,184,46,.45), 0 0 24px rgba(245,184,46,.55); } }
 .service-card.is-hidden { display: none; }
 .service-card.is-entering { animation: cardIn .45s var(--ease) both; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.98); } }
