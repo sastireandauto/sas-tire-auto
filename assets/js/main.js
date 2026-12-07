@@ -348,7 +348,7 @@
         out.textContent = summary;
       }
       var enc = encodeURIComponent(summary);
-      smsBtn.href = "sms:" + smsNumber(phone) + (summary ? "?&body=" + enc : "");
+      smsBtn.href = "sms:" + smsNumber(b.textNumber || phone) + (summary ? "?&body=" + enc : "");
       smsBtn.classList.toggle("is-disabled", !valid);
       if (b.email) { emailBtn.href = "mailto:" + b.email + "?subject=" + encodeURIComponent("Quote request") + "&body=" + enc; emailBtn.classList.toggle("is-disabled", !valid); }
       submitBtn.disabled = !valid;
