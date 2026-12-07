@@ -140,21 +140,22 @@
     specials: "Specials", title: "Title", price: "Price", detail: "Details", image: "Image path", specialsFinePrint: "Fine print under specials",
     serviceCategories: "Service categories (tabs)", id: "ID (short, no spaces)", services: "Services", icon: "Icon", category: "Category", description: "Description",
     pricing: "Price list", service: "Service", pricingNote: "Note about prices", about: "About section", body: "About text",
-    process: "\"Show & Tell\" steps", tireFinder: "Tire finder (TireConnect)", apiKey: "TireConnect API key", fallbackUrl: "Backup tire finder link", quote: "Quick Quote form", vehicleTypes: "Vehicle types", formEndpoint: "Form endpoint (optional)", intro: "Intro text"
+    process: "\"Show & Tell\" steps", oilChange: "Oil change section", packages: "Packages", package: "Package name", badge: "Badge (like $10 OFF)", note: "Note under the packages", tireFinder: "Tire finder (TireConnect)", apiKey: "TireConnect API key", fallbackUrl: "Backup tire finder link", quote: "Quick Quote form", vehicleTypes: "Vehicle types", formEndpoint: "Form endpoint (optional)", intro: "Intro text"
   };
   var HINTS = {
     headline: "The last sentence shows in gold.", phone: "Shown everywhere and used for tap-to-call.",
     textNumber: "The number customer texts go to. Use the shop's AutoLeap texting number so texts land in AutoLeap. Leave blank to use the main phone number.",
     email: "Leave blank to hide the Email button on the quote form.", open: "Like 8:00 AM", close: "Like 5:00 PM",
-    linkUrl: "Use a page like specials.html, services.html, tires.html or quote.html, or a full web address.", image: "Example: assets/img/brakes-600.jpg",
+    linkUrl: "Jump to a section: #oil, #tires, #specials, #services, #pricing, #quote, #about or #location. Or a full web address.", badge: "Optional. Leave blank for no badge.", detail: "Short details shown on the card. For oil packages, what's included (oil type, filter, etc.).", enabled: "Untick to hide this section.", image: "Example: assets/img/brakes-600.jpg",
     body: "Leave a blank line between paragraphs.", formEndpoint: "Optional. A Formspree (or similar) URL to receive quote requests by email.",
     bookingUrl: "Where the Book Online buttons go.",
     apiKey: "From your TireConnect account. Leave as is unless TireConnect gives you a new one.", fallbackUrl: "Shown if the tire search can\u2019t load."
   };
-  var LONG = ["subheadline", "text", "detail", "description", "body", "intro", "headline", "pricingNote"];
+  var LONG = ["subheadline", "text", "detail", "description", "body", "intro", "headline", "pricingNote", "note"];
   var ICONS = ["diagnostics", "brakes", "tire", "oil", "alignment", "suspension", "engine", "electrical", "exhaust", "ac", "fluids", "safety"];
   var SECTIONS = [
     ["Specials", ["announcement", "specials", "specialsFinePrint"]],
+    ["Oil changes", ["oilChange"]],
     ["Hours", ["hours", "hoursNote"]],
     ["Shop info", ["business", "badges", "trust"]],
     ["Locations", ["locations"]],

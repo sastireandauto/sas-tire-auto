@@ -37,6 +37,7 @@
     <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M22 6l-10 7L2 6"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></symbol>
     <!-- service icons -->
     <symbol id="s-diagnostics" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 15h4l2-4 3 7 2-3h5M12 26h8M16 22v4"/></symbol>
@@ -67,7 +68,7 @@
 <!-- Header / nav -->
 <header class="site-header" id="top">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="SAS Tire &amp; Auto home">
+    <a class="brand" href="#top" aria-label="SAS Tire &amp; Auto home">
       <svg class="brand-mark" viewBox="0 0 120 64" aria-hidden="true">
         <ellipse cx="60" cy="30" rx="56" ry="26" fill="#f5b82e"/>
         <ellipse cx="60" cy="30" rx="50" ry="21" fill="none" stroke="#121417" stroke-width="2.5"/>
@@ -79,32 +80,32 @@
         <span class="brand-sub">Elkhart, Indiana · Since 1992</span>
       </span>
     </a>
-    <nav class="main-nav" id="main-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html" data-nav="home" class="is-active" aria-current="page">Home</a></li>
-        <li><a href="services.html" data-nav="services">Services</a></li>
-        <li data-tire-nav><a href="tires.html" data-nav="tires">Tires</a></li>
-        <li><a href="specials.html" data-nav="specials">Specials</a></li>
-        <li><a href="pricing.html" data-nav="pricing">Pricing</a></li>
-        <li><a href="about.html" data-nav="about">About</a></li>
-        <li><a href="location.html" data-nav="location" data-bind="locationsNav">Location</a></li>
-        <li class="nav-cta-mobile"><a class="btn btn-amber btn-block" href="quote.html">Request a Quote</a></li>
-        <li class="nav-cta-mobile"><a class="btn btn-ghost btn-block" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg><span data-bind="phone">(574) 333-3837</span></a></li>
-      </ul>
-    </nav>
     <div class="header-actions">
-      <a class="btn btn-ghost btn-sm hide-sm" href="quote.html" data-nav="quote">Get a Quote</a>
+      <a class="btn btn-ghost btn-sm hide-sm" data-booking href="https://myalp.io/eb4izs" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Book Online</a>
       <a class="btn btn-amber btn-sm header-call" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg><span class="hide-xs" data-bind="phone">(574) 333-3837</span><span class="show-xs">Call</span></a>
-      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <nav class="jump-nav" aria-label="Sections">
+    <div class="container">
+      <ul class="jump-list">
+        <li data-oil-nav><a href="#oil" data-jump="oil">Oil Change</a></li>
+        <li data-tire-nav><a href="#tires" data-jump="tires">Tires</a></li>
+        <li><a href="#specials" data-jump="specials">Specials</a></li>
+        <li><a href="#services" data-jump="services">Services</a></li>
+        <li><a href="#quote" data-jump="quote">Quick Quote</a></li>
+        <li><a href="#pricing" data-jump="pricing">Prices</a></li>
+        <li><a href="#about" data-jump="about">About</a></li>
+        <li><a href="#location" data-jump="location">Hours &amp; Location</a></li>
+      </ul>
+    </div>
+  </nav>
 </header>
 
 <div class="announcement" data-announcement hidden>
   <div class="container announcement-inner">
     <span class="announcement-tag">Now</span>
     <p data-bind="announcementText"></p>
-    <a class="announcement-link" data-announcement-link href="specials.html"><span data-bind="announcementLinkText">See specials</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <a class="announcement-link" data-announcement-link href="#specials"><span data-bind="announcementLinkText">See specials</span><svg class="ic"><use href="#i-arrow"/></svg></a>
   </div>
 </div>
 
@@ -138,7 +139,7 @@
         <p class="hero-sub reveal" data-bind="subheadline">Family-owned and operated in Elkhart since 1992.</p>
         <div class="hero-ctas reveal">
           <a class="btn btn-amber btn-lg" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call <span data-bind="phone">(574) 333-3837</span></a>
-          <a class="btn btn-light btn-lg" href="quote.html"><svg class="ic"><use href="#i-cal"/></svg>Get a Quick Quote</a>
+          <a class="btn btn-light btn-lg" href="#quote"><svg class="ic"><use href="#i-cal"/></svg>Get a Quick Quote</a>
           <a class="btn btn-link btn-lg" data-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=850+W+Bristol+St+Elkhart+IN+46514" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a>
         </div>
         <ul class="hero-badges reveal" data-list="badges"></ul>
@@ -166,9 +167,217 @@
     <div class="hero-stripe" aria-hidden="true"></div>
   </section>
 
-<!-- TRUST STRIP -->
-  <section class="trust" aria-label="Why SAS">
-    <div class="container trust-grid" data-list="trust"></div>
+<!-- QUICK JUMP -->
+  <section class="quick" aria-labelledby="quick-title">
+    <div class="container">
+      <h2 id="quick-title" class="quick-title reveal">What can we help with today?</h2>
+      <div class="quick-grid">
+        <a class="quick-tile reveal" href="#oil" data-oil-nav style="--d:0s"><span class="quick-icon"><svg aria-hidden="true"><use href="#s-oil"/></svg></span><span class="quick-text"><strong>Oil change</strong><small data-bind="oilFrom">Packages &amp; prices</small></span><svg class="ic quick-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="quick-tile reveal" href="#tires" data-tire-nav style="--d:.05s"><span class="quick-icon"><svg aria-hidden="true"><use href="#s-tire"/></svg></span><span class="quick-text"><strong>Shop tires</strong><small>Search &amp; price tires</small></span><svg class="ic quick-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="quick-tile reveal" href="#services" data-cat="brakes" style="--d:.1s"><span class="quick-icon"><svg aria-hidden="true"><use href="#s-brakes"/></svg></span><span class="quick-text"><strong>Brakes</strong><small>Repair &amp; inspection</small></span><svg class="ic quick-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="quick-tile reveal" href="#specials" style="--d:.15s"><span class="quick-icon"><svg aria-hidden="true"><use href="#i-tag"/></svg></span><span class="quick-text"><strong>Specials</strong><small>Current deals</small></span><svg class="ic quick-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="quick-tile reveal" href="#quote" style="--d:.2s"><span class="quick-icon"><svg aria-hidden="true"><use href="#i-msg"/></svg></span><span class="quick-text"><strong>Quick quote</strong><small>Call or text us</small></span><svg class="ic quick-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="quick-tile reveal" href="#location" style="--d:.25s"><span class="quick-icon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="quick-text"><strong>Hours &amp; directions</strong><small data-bind="primaryAddressShort">850 W. Bristol St</small></span><svg class="ic quick-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+<!-- OIL CHANGE -->
+  <section class="section section-light oil-section" id="oil" aria-labelledby="oil-title" data-oil hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Quick &amp; affordable</span>
+        <h2 id="oil-title" data-bind="oilTitle">Oil changes</h2>
+        <p data-bind="oilIntro"></p>
+      </div>
+      <div class="oil-grid" data-list="oilPackages"></div>
+      <p class="oil-note reveal" data-bind="oilNote"></p>
+      <div class="oil-actions reveal">
+        <a class="btn btn-dark btn-lg" data-booking href="https://myalp.io/eb4izs" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Book an oil change</a>
+        <a class="btn btn-ghost btn-lg" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call the shop</a>
+      </div>
+    </div>
+  </section>
+
+<!-- TIRE FINDER -->
+  <section class="section section-dark tires-section" id="tires" aria-labelledby="tires-title" data-tire-finder hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Tire finder</span>
+        <h2 id="tires-title" data-bind="tireTitle">Shop tires for your vehicle</h2>
+        <p data-bind="tireIntro"></p>
+      </div>
+      <ul class="tire-steps tire-steps-row reveal">
+        <li><span>1</span>Enter your vehicle or tire size</li>
+        <li><span>2</span>Compare brands &amp; prices</li>
+        <li><span>3</span>Request your tires &amp; install</li>
+      </ul>
+      <div class="tire-widget-card reveal">
+        <div id="tireconnect" class="tire-widget" aria-live="polite">
+          <div class="tire-loading" data-tire-loading>
+            <svg class="tire-spin" aria-hidden="true"><use href="#s-tire"/></svg>
+            <span>Loading tire search…</span>
+          </div>
+        </div>
+        <div class="tire-fallback" data-tire-fallback hidden>
+          <p>The tire search isn't loading right now. Call us and we'll price tires for you, or try our supplier's tire finder.</p>
+          <div class="tire-fallback-actions">
+            <a class="btn btn-amber" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call for tire prices</a>
+            <a class="btn btn-ghost" data-tire-fallback-link href="https://capitaltire.net/tirefinder" target="_blank" rel="noopener">Open tire finder ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- SPECIALS -->
+  <section class="section section-dark carbon" id="specials" aria-labelledby="specials-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Save at SAS</span>
+        <h2 id="specials-title">Current specials</h2>
+        <p>Deals on the work your car needs most. Mention the special when you call or book.</p>
+      </div>
+      <div class="specials-grid" data-list="specials"></div>
+      <p class="fine-print reveal" data-bind="specialsFinePrint"></p>
+    </div>
+  </section>
+
+<!-- SERVICES -->
+  <section class="section section-light" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">What we do</span>
+        <h2 id="services-title">Auto repair services</h2>
+        <p>Tap a service to start a quote for it. We show you exactly what your car needs before any work begins.</p>
+      </div>
+      <div class="tabs reveal" role="tablist" aria-label="Service categories" data-list="serviceTabs"></div>
+      <div class="services-grid" data-list="services" aria-live="polite"></div>
+    </div>
+  </section>
+
+<!-- PROCESS -->
+  <section class="section section-light process-section" id="process" aria-labelledby="process-title">
+    <div class="container process-wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our "Show &amp; Tell" promise</span>
+        <h2 id="process-title">You see it before we fix it</h2>
+        <p>No mystery repairs. Your mechanic walks you into the shop, shows you what's going on, and gives you a clear estimate. You're in control.</p>
+      </div>
+      <ol class="process-steps" data-list="process"></ol>
+    </div>
+  </section>
+
+<!-- QUICK QUOTE -->
+  <section class="section section-dark quote-section" id="quote" aria-labelledby="quote-title">
+    <div class="container quote-wrap">
+      <div class="quote-intro reveal">
+        <span class="eyebrow">Quick Quote</span>
+        <h2 id="quote-title">Tell us what you need in 30 seconds</h2>
+        <p data-bind="quoteIntro"></p>
+        <ul class="quote-points">
+          <li><svg class="ic"><use href="#i-check"/></svg>No obligation, no pressure</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Estimate before any work begins</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Call, text or email: your choice</li>
+        </ul>
+      </div>
+      <form class="quote-card reveal" id="quote-form" novalidate>
+        <fieldset class="q-step">
+          <legend><span class="q-num">1</span>Your vehicle</legend>
+          <div class="chips" data-list="vehicleTypes" role="radiogroup" aria-label="Vehicle type"></div>
+          <div class="q-row">
+            <label class="field"><span>Year</span><input name="year" inputmode="numeric" maxlength="4" placeholder="2018" autocomplete="off"></label>
+            <label class="field"><span>Make</span><input name="make" placeholder="Ford" autocomplete="off"></label>
+            <label class="field"><span>Model</span><input name="model" placeholder="Escape" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <fieldset class="q-step">
+          <legend><span class="q-num">2</span>What do you need?</legend>
+          <div class="q-services" data-list="quoteServices"></div>
+        </fieldset>
+        <fieldset class="q-step">
+          <legend><span class="q-num">3</span>How can we reach you?</legend>
+          <div class="q-row q-row-2">
+            <label class="field"><span>Name</span><input name="name" autocomplete="name" placeholder="Your name"></label>
+            <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="(574) 555-0123"></label>
+          </div>
+          <label class="field"><span>Anything else? <em>(optional)</em></span><textarea name="notes" rows="2" placeholder="Noise when braking, check engine light, preferred day…"></textarea></label>
+        </fieldset>
+        <div class="q-summary" aria-live="polite">
+          <div class="q-summary-head"><span class="eyebrow">Your summary</span><button type="button" class="link-btn" data-quote-copy><svg class="ic"><use href="#i-copy"/></svg>Copy</button></div>
+          <pre data-quote-summary>Choose a vehicle and at least one service to build your quote request.</pre>
+        </div>
+        <div class="q-actions">
+          <a class="btn btn-amber btn-lg" data-quote-call data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call with this quote</a>
+          <a class="btn btn-light btn-lg" data-quote-sms href="sms:+15743333837"><svg class="ic"><use href="#i-msg"/></svg>Text it to us</a>
+          <a class="btn btn-ghost btn-lg" data-quote-email href="#" hidden><svg class="ic"><use href="#i-mail"/></svg>Email it</a>
+          <button class="btn btn-ghost btn-lg" type="submit" data-quote-submit hidden><svg class="ic"><use href="#i-arrow"/></svg>Send request</button>
+        </div>
+        <p class="q-status" data-quote-status role="status"></p>
+      </form>
+    </div>
+  </section>
+
+<!-- PRICING -->
+  <section class="section section-light" id="pricing" aria-labelledby="pricing-title">
+    <div class="container pricing-single">
+      <div class="section-head reveal">
+        <span class="eyebrow">Straight pricing</span>
+        <h2 id="pricing-title">Service prices</h2>
+        <p data-bind="pricingNote"></p>
+      </div>
+      <div class="price-table reveal" data-list="pricing"></div>
+      <div class="pricing-cta reveal"><a class="btn btn-dark btn-lg" data-booking href="https://myalp.io/eb4izs" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Book an appointment</a><a class="btn btn-ghost btn-lg" href="#oil" data-oil-nav><svg class="ic"><use href="#s-oil"/></svg>Oil change prices</a></div>
+    </div>
+  </section>
+
+<!-- ABOUT -->
+  <section class="section section-dark" id="about" aria-labelledby="about-title">
+    <div class="container about-wrap">
+      <div class="about-media reveal">
+        <img src="assets/img/sas-sign-1200.jpg" alt="SAS Tire &amp; Auto Service sign" width="1200" height="750" loading="lazy">
+        <div class="about-badge"><span data-bind="foundedYear">1992</span><small>Family owned</small></div>
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">About SAS</span>
+        <h2 id="about-title" data-bind="aboutTitle">Owned by your neighbors</h2>
+        <div class="about-body" data-bind-paragraphs="aboutBody"></div>
+        <div class="about-ctas">
+          <a class="btn btn-amber" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Talk to our team</a>
+          <a class="btn btn-ghost" href="#location">Find the shop</a>
+        </div>
+      </div>
+    </div>
+    <div class="container"><div class="trust-grid about-trust" data-list="trust"></div></div>
+  </section>
+
+<!-- LOCATIONS -->
+  <section class="section section-light" id="location" aria-labelledby="location-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-bind="locationsEyebrow">Visit us in Elkhart</span>
+        <h2 id="location-title">Hours &amp; location</h2>
+        <p>Stop by, call, or book online. We're easy to find on West Bristol Street.</p>
+      </div>
+      <div class="loc-wrap">
+        <div class="loc-side">
+          <div class="loc-cards" data-list="locations"></div>
+          <div class="hero-card hours-card reveal">
+            <div class="hero-card-head">
+              <span class="eyebrow">Shop hours</span>
+              <span class="status-pill" data-status>…</span>
+            </div>
+            <ul class="hours-list" data-list="hours"></ul>
+            <p class="hours-note" data-bind="hoursNote"></p>
+            <a class="btn btn-amber btn-block" data-booking href="https://myalp.io/eb4izs" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Book Online</a>
+          </div>
+        </div>
+        <div class="map-frame reveal">
+          <iframe data-map title="Map to SAS Tire &amp; Auto" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=850+W+Bristol+St,+Elkhart,+IN+46514&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -189,12 +398,13 @@
     <div>
       <h3>Quick links</h3>
       <ul class="footer-links">
-        <li><a href="services.html">Services</a></li>
-        <li data-tire-nav><a href="tires.html">Tire finder</a></li>
-        <li><a href="specials.html">Specials</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="location.html">Location &amp; hours</a></li>
-        <li><a href="quote.html">Request a quote</a></li>
+        <li data-oil-nav><a href="#oil">Oil changes</a></li>
+        <li data-tire-nav><a href="#tires">Tire finder</a></li>
+        <li><a href="#specials">Specials</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Prices</a></li>
+        <li><a href="#location">Hours &amp; location</a></li>
+        <li><a href="#quote">Request a quote</a></li>
         <li><a data-booking href="https://myalp.io/eb4izs" target="_blank" rel="noopener">Book online</a></li>
       </ul>
     </div>
@@ -209,7 +419,7 @@
 <nav class="mobile-bar" aria-label="Quick actions">
   <a data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
   <a data-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=850+W+Bristol+St+Elkhart+IN+46514" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg><span>Directions</span></a>
-  <a href="quote.html" class="mobile-bar-primary"><svg class="ic"><use href="#i-cal"/></svg><span>Quote</span></a>
+  <a href="#quote" class="mobile-bar-primary"><svg class="ic"><use href="#i-cal"/></svg><span>Quote</span></a>
 </nav>
 
 <script src="assets/js/main.js" defer></script>

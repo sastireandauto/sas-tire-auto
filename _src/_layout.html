@@ -35,6 +35,7 @@
     <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M22 6l-10 7L2 6"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></symbol>
     <!-- service icons -->
     <symbol id="s-diagnostics" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 15h4l2-4 3 7 2-3h5M12 26h8M16 22v4"/></symbol>
@@ -65,7 +66,7 @@
 <!-- Header / nav -->
 <header class="site-header" id="top">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="SAS Tire &amp; Auto home">
+    <a class="brand" href="#top" aria-label="SAS Tire &amp; Auto home">
       <svg class="brand-mark" viewBox="0 0 120 64" aria-hidden="true">
         <ellipse cx="60" cy="30" rx="56" ry="26" fill="#f5b82e"/>
         <ellipse cx="60" cy="30" rx="50" ry="21" fill="none" stroke="#121417" stroke-width="2.5"/>
@@ -77,38 +78,38 @@
         <span class="brand-sub">Elkhart, Indiana · Since 1992</span>
       </span>
     </a>
-    <nav class="main-nav" id="main-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html" data-nav="home">Home</a></li>
-        <li><a href="services.html" data-nav="services">Services</a></li>
-        <li data-tire-nav><a href="tires.html" data-nav="tires">Tires</a></li>
-        <li><a href="specials.html" data-nav="specials">Specials</a></li>
-        <li><a href="pricing.html" data-nav="pricing">Pricing</a></li>
-        <li><a href="about.html" data-nav="about">About</a></li>
-        <li><a href="location.html" data-nav="location" data-bind="locationsNav">Location</a></li>
-        <li class="nav-cta-mobile"><a class="btn btn-amber btn-block" href="quote.html">Request a Quote</a></li>
-        <li class="nav-cta-mobile"><a class="btn btn-ghost btn-block" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg><span data-bind="phone">(574) 333-3837</span></a></li>
-      </ul>
-    </nav>
     <div class="header-actions">
-      <a class="btn btn-ghost btn-sm hide-sm" href="quote.html" data-nav="quote">Get a Quote</a>
+      <a class="btn btn-ghost btn-sm hide-sm" data-booking href="https://myalp.io/eb4izs" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Book Online</a>
       <a class="btn btn-amber btn-sm header-call" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg><span class="hide-xs" data-bind="phone">(574) 333-3837</span><span class="show-xs">Call</span></a>
-      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <nav class="jump-nav" aria-label="Sections">
+    <div class="container">
+      <ul class="jump-list">
+        <li data-oil-nav><a href="#oil" data-jump="oil">Oil Change</a></li>
+        <li data-tire-nav><a href="#tires" data-jump="tires">Tires</a></li>
+        <li><a href="#specials" data-jump="specials">Specials</a></li>
+        <li><a href="#services" data-jump="services">Services</a></li>
+        <li><a href="#quote" data-jump="quote">Quick Quote</a></li>
+        <li><a href="#pricing" data-jump="pricing">Prices</a></li>
+        <li><a href="#about" data-jump="about">About</a></li>
+        <li><a href="#location" data-jump="location">Hours &amp; Location</a></li>
+      </ul>
+    </div>
+  </nav>
 </header>
 
 <div class="announcement" data-announcement hidden>
   <div class="container announcement-inner">
     <span class="announcement-tag">Now</span>
     <p data-bind="announcementText"></p>
-    <a class="announcement-link" data-announcement-link href="specials.html"><span data-bind="announcementLinkText">See specials</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <a class="announcement-link" data-announcement-link href="#specials"><span data-bind="announcementLinkText">See specials</span><svg class="ic"><use href="#i-arrow"/></svg></a>
   </div>
 </div>
 
 <main id="main">
 {{BODY}}
-{{CTA}}</main>
+</main>
 
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -127,12 +128,13 @@
     <div>
       <h3>Quick links</h3>
       <ul class="footer-links">
-        <li><a href="services.html">Services</a></li>
-        <li data-tire-nav><a href="tires.html">Tire finder</a></li>
-        <li><a href="specials.html">Specials</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="location.html">Location &amp; hours</a></li>
-        <li><a href="quote.html">Request a quote</a></li>
+        <li data-oil-nav><a href="#oil">Oil changes</a></li>
+        <li data-tire-nav><a href="#tires">Tire finder</a></li>
+        <li><a href="#specials">Specials</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Prices</a></li>
+        <li><a href="#location">Hours &amp; location</a></li>
+        <li><a href="#quote">Request a quote</a></li>
         <li><a data-booking href="https://myalp.io/eb4izs" target="_blank" rel="noopener">Book online</a></li>
       </ul>
     </div>
@@ -147,7 +149,7 @@
 <nav class="mobile-bar" aria-label="Quick actions">
   <a data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
   <a data-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=850+W+Bristol+St+Elkhart+IN+46514" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg><span>Directions</span></a>
-  <a href="quote.html" class="mobile-bar-primary"><svg class="ic"><use href="#i-cal"/></svg><span>Quote</span></a>
+  <a href="#quote" class="mobile-bar-primary"><svg class="ic"><use href="#i-cal"/></svg><span>Quote</span></a>
 </nav>
 
 <script src="assets/js/main.js" defer></script>

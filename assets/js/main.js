@@ -16,7 +16,26 @@
   var mapEmbed = function (l) { return "https://www.google.com/maps?q=" + encodeURIComponent(fullAddress(l)) + "&output=embed"; };
   var shortDay = function (d) { return String(d).slice(0, 3); };
 
+  var quoteApi = null; // set by initQuote: prefill the quote form from a service card, special or oil package
   function setAll(sel, fn) { $$(sel).forEach(fn); }
+
+  /* ---------- in-page scrolling (the URL hash is left alone: the TireConnect widget keeps its own state there) ---------- */
+  var reduceMotion = function () { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  var userMoved = false;
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { userMoved = true; }, { passive: true }); });
+  function stickyOffset() { var h = $(".site-header"); return h ? h.getBoundingClientRect().height : 0; }
+  function goTo(el, instant) {
+    if (!el) return;
+    if (el.id === "top") { window.scrollTo({ top: 0, behavior: instant || reduceMotion() ? "auto" : "smooth" }); return; }
+    var y = function () { return el.getBoundingClientRect().top + window.pageYOffset - stickyOffset() - 8; };
+    window.scrollTo({ top: y(), behavior: instant || reduceMotion() ? "auto" : "smooth" });
+    // Sections above can grow while we travel (photos, the tire widget). Re-aim once things settle,
+    // unless the visitor has started scrolling on their own.
+    userMoved = false;
+    [700, 1400, 2600].forEach(function (t) {
+      setTimeout(function () { if (!userMoved && Math.abs(el.getBoundingClientRect().top - stickyOffset() - 8) > 6) window.scrollTo({ top: y(), behavior: "auto" }); }, t);
+    });
+  }
   function bind(key, value) { setAll('[data-bind="' + key + '"]', function (el) { el.textContent = value == null ? "" : value; }); }
   function list(key, html) { setAll('[data-list="' + key + '"]', function (el) { el.innerHTML = html; }); }
 
@@ -117,9 +136,32 @@
       if (al) {
         var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
         var target = String(an.linkUrl || "").split(/[?#]/)[0].toLowerCase();
-        al.hidden = !an.linkUrl || target === here; // no "see specials" link while on the specials page
+        al.hidden = !an.linkUrl || (target !== "" && target === here);
         if (an.linkUrl) al.href = an.linkUrl;
       }
+    }
+
+    // oil changes
+    var oil = c.oilChange || {};
+    var oilOn = !!(oil.enabled && (oil.packages || []).length);
+    var oilSec = $("[data-oil]"); if (oilSec) oilSec.hidden = !oilOn;
+    setAll("[data-oil-nav]", function (el) { el.hidden = !oilOn; });
+    if (oilOn) {
+      var oilSvc = ((c.services || []).filter(function (s) { return s.icon === "oil"; })[0] || { title: "Oil Changes" }).title;
+      bind("oilTitle", oil.title || "Oil changes");
+      bind("oilIntro", oil.intro);
+      bind("oilNote", oil.note);
+      var prices = oil.packages.map(function (p) { return parseFloat(String(p.price).replace(/[^0-9.]/g, "")); }).filter(function (n) { return !isNaN(n); });
+      bind("oilFrom", prices.length ? "From $" + Math.min.apply(null, prices).toFixed(2) : "Packages & prices");
+      list("oilPackages", oil.packages.map(function (p, i) {
+        var deal = p.package + " oil change (" + p.price + ")" + (p.badge ? ", " + p.badge : "");
+        return '<article class="oil-card reveal' + (p.badge ? " has-badge" : "") + '" style="--d:' + (i * 0.07) + 's">' +
+          (p.badge ? '<span class="oil-badge">' + esc(p.badge) + "</span>" : "") +
+          '<span class="oil-tier">' + esc(p.package) + "</span>" +
+          '<span class="oil-price">' + esc(p.price) + "</span>" +
+          (p.detail ? '<p class="oil-detail">' + esc(p.detail) + "</p>" : '<p class="oil-detail oil-detail-empty">Most cars</p>') +
+          '<a class="btn btn-sm ' + (p.badge ? "btn-amber" : "btn-dark") + '" href="#quote" data-service="' + esc(oilSvc) + '" data-special="' + esc(deal) + '">Choose ' + esc(p.package) + " " + icon("i-arrow") + "</a></article>";
+      }).join(""));
     }
 
     // hours
@@ -150,7 +192,7 @@
     }).join(""));
     list("services", services.map(function (s, i) {
       // each card links to the quote form with this service already checked
-      return '<a class="service-card reveal" href="quote.html?service=' + encodeURIComponent(s.title) + '" style="--d:' + ((i % 4) * 0.07) + 's" data-cat="' + esc(s.category) + '" aria-label="Get a quote for ' + esc(s.title) + '">' +
+      return '<a class="service-card reveal" href="#quote" data-service="' + esc(s.title) + '" style="--d:' + ((i % 4) * 0.07) + 's" data-cat="' + esc(s.category) + '" aria-label="Get a quote for ' + esc(s.title) + '">' +
         '<div class="service-icon">' + icon("s-" + (s.icon || "safety"), "") + "</div>" +
         "<h3>" + esc(s.title) + "</h3><p>" + esc(s.description) + "</p>" +
         '<span class="service-foot">' + (catLabel[s.category] ? '<span class="service-cat">' + esc(catLabel[s.category]) + "</span>" : "<span></span>") +
@@ -163,7 +205,7 @@
         '<div class="special-media">' + (s.image ? '<img src="' + esc(s.image) + '" alt="" loading="lazy" width="600" height="400">' : "") +
         (s.label ? '<span class="special-label">' + esc(s.label) + "</span>" : "") + "</div>" +
         '<div class="special-body"><span class="special-price">' + esc(s.price) + "</span><h3>" + esc(s.title) + "</h3><p>" + esc(s.detail) + "</p>" +
-        '<a class="btn btn-ghost btn-sm" href="quote.html?special=' + encodeURIComponent(s.title + " (" + s.price + ")") + '">Claim this deal ' + icon("i-arrow") + "</a></div></article>";
+        '<a class="btn btn-ghost btn-sm" href="#quote" data-special="' + esc(s.title + " (" + s.price + ")") + '">Claim this deal ' + icon("i-arrow") + "</a></div></article>";
     }).join(""));
 
     // process
@@ -211,6 +253,16 @@
     initQuote(c, services, cats, b);
     initSpotlight();
     initReveal();
+    handleArrival();
+  }
+
+  /* ---------- arriving from an old page link (services.html -> index.html?go=services) ---------- */
+  function handleArrival() {
+    var params = new URLSearchParams(location.search);
+    var go = params.get("go"), service = params.get("service"), special = params.get("special");
+    if (service || special) quoteApi && quoteApi.prefill(service, special);
+    else if (go) setTimeout(function () { goTo(document.getElementById(go === "locations" ? "location" : go), true); }, 60);
+    if (go || service || special) history.replaceState(null, "", location.pathname);
   }
 
   /* ---------- tire finder (TireConnect widget, loaded when scrolled near) ---------- */
@@ -256,6 +308,10 @@
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "600px 0px" });
       io.observe(sec);
+      // it sits near the top of the page, so load it shortly after the page is ready anyway
+      var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 1200); };
+      var later = function () { idle(function () { io.disconnect(); start(); }); };
+      if (document.readyState === "complete") later(); else window.addEventListener("load", later);
     } else start();
   }
 
@@ -382,68 +438,82 @@
         .then(function () { submitBtn.disabled = !valid; });
     });
 
-    // "Claim this deal" on the Specials page links here with ?special=... to prefill the notes
-    var params = new URLSearchParams(location.search);
-    var special = params.get("special");
-    if (special) form.querySelector('[name="notes"]').value = "Special: " + special.slice(0, 120);
-    // A service card on the Services page links here with ?service=<title>: check it for them
-    var wanted = params.get("service");
-    var picked = null;
-    if (wanted) {
-      $$('input[name="service"]', form).forEach(function (inp) {
-        if (inp.value.toLowerCase() === wanted.toLowerCase()) { inp.checked = true; picked = inp; }
-      });
-    }
     update();
-    if (picked || special) {
-      var glowEl = picked ? picked.closest(".chip") : form.querySelector('[name="notes"]');
-      requestAnimationFrame(function () {
-        form.scrollIntoView({ behavior: "smooth", block: "start" });
-        glowEl.classList.add("is-flash");
-        setTimeout(function () { glowEl.classList.toggle("is-flash", false); }, 2400);
-        if (picked) status.textContent = picked.value + " is selected. Now pick your vehicle.";
-      });
+
+    // A service card, special or oil package was tapped: tick that service / note the deal, then bring the form into view.
+    function prefill(wanted, special) {
+      var notes = form.querySelector('[name="notes"]'), picked = null;
+      if (special) {
+        var line = "Special: " + String(special).slice(0, 120);
+        var others = notes.value.split("\n").filter(function (l) { return l && l.indexOf("Special: ") !== 0; });
+        notes.value = [line].concat(others).join("\n");
+      }
+      if (wanted) {
+        $$('input[name="service"]', form).forEach(function (inp) {
+          if (inp.value.toLowerCase() === String(wanted).toLowerCase()) { inp.checked = true; picked = inp; }
+        });
+      }
+      update();
+      var glowEl = picked ? picked.closest(".chip") : notes;
+      goTo(form);
+      glowEl.classList.add("is-flash");
+      setTimeout(function () { glowEl.classList.toggle("is-flash", false); }, 2400);
+      var hasVehicle = !!new FormData(form).get("vehicle");
+      status.textContent = (picked ? picked.value + " is selected." : "Deal added to your notes.") + (hasVehicle ? "" : " Now pick your vehicle.");
     }
+    quoteApi = { prefill: prefill };
   }
 
-  /* ---------- header, nav ---------- */
+  /* ---------- header, section bar ---------- */
   function initChrome() {
-    var header = $(".site-header"), toggle = $(".nav-toggle"), nav = $("#main-nav");
+    var header = $(".site-header");
     var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 10); };
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-    var close = function () { nav.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Open menu"); document.body.classList.remove("nav-open"); };
-    toggle.addEventListener("click", function () {
-      var open = !nav.classList.contains("is-open");
-      if (open) document.documentElement.style.setProperty("--nav-top", header.getBoundingClientRect().bottom + "px");
-      nav.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      document.body.classList.toggle("nav-open", open);
-    });
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
-    // In-page links scroll without changing the URL hash: the TireConnect widget keeps its own state in the hash.
+    var setSticky = function () { document.documentElement.style.setProperty("--sticky-h", header.getBoundingClientRect().height + "px"); };
+    setSticky(); window.addEventListener("resize", setSticky);
+
     document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      // service cards, specials and oil packages fill in the quote form
+      var pre = e.target.closest("[data-service], [data-special]");
+      if (pre && quoteApi) { e.preventDefault(); quoteApi.prefill(pre.getAttribute("data-service"), pre.getAttribute("data-special")); return; }
       var a = e.target.closest('a[href^="#"]');
-      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      if (!a) return;
       var id = a.getAttribute("href").slice(1);
-      var target = id ? document.getElementById(id) : document.body;
+      var target = id ? document.getElementById(id) : document.getElementById("top");
       if (!target) return;
       e.preventDefault();
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      // a shortcut like "Brakes" also opens that tab of the services
+      var cat = a.getAttribute("data-cat");
+      if (cat) { var tab = $('.tab[data-cat="' + cat + '"]'); if (tab) tab.click(); }
+      goTo(target);
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-    window.addEventListener("resize", function () { if (window.innerWidth >= 1080) close(); });
 
-    // active link highlighting
-    if ("IntersectionObserver" in window) {
-      var links = $$('.main-nav a[href^="#"]:not(.btn)');
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) links.forEach(function (l) { l.classList.toggle("is-active", l.getAttribute("href") === "#" + en.target.id); });
+    // highlight the section you're in, and keep that pill visible in the (scrollable) bar on phones
+    var bar = $(".jump-list"), links = $$(".jump-list a");
+    if ("IntersectionObserver" in window && bar) {
+      var current = null;
+      var mark = function (id) {
+        if (id === current) return; current = id;
+        links.forEach(function (l) {
+          var on = l.getAttribute("data-jump") === id;
+          l.classList.toggle("is-active", on);
+          if (on) { l.setAttribute("aria-current", "true"); var r = l.offsetLeft - (bar.clientWidth - l.offsetWidth) / 2; bar.scrollTo({ left: r, behavior: reduceMotion() ? "auto" : "smooth" }); }
+          else l.removeAttribute("aria-current");
         });
-      }, { rootMargin: "-45% 0px -50% 0px" });
-      links.forEach(function (l) { var s = $(l.getAttribute("href")); if (s) io.observe(s); });
+      };
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) mark(en.target.getAttribute("data-spy"));
+        });
+      }, { rootMargin: "-35% 0px -60% 0px" });
+      links.forEach(function (l) {
+        var sec = document.getElementById(l.getAttribute("data-jump"));
+        if (sec) { sec.setAttribute("data-spy", sec.id); spy.observe(sec); }
+      });
+      // the process band belongs to Services; the hero and shortcuts clear the highlight
+      var proc = document.getElementById("process"); if (proc) { proc.setAttribute("data-spy", "services"); spy.observe(proc); }
+      $$(".hero, .quick").forEach(function (el) { el.setAttribute("data-spy", ""); spy.observe(el); });
     }
     setAll("[data-year]", function (el) { el.textContent = new Date().getFullYear(); });
   }

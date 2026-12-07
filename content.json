@@ -22,7 +22,39 @@
     "enabled": true,
     "text": "Lifetime-warranty brakes installed for $189.99 on most cars. Ask us about it on your next visit!",
     "linkText": "See specials",
-    "linkUrl": "specials.html"
+    "linkUrl": "#specials"
+  },
+  "oilChange": {
+    "enabled": true,
+    "title": "Oil changes",
+    "intro": "Pick the package that fits your car and your budget. Book online, call ahead, or just stop by.",
+    "packages": [
+      {
+        "package": "Good",
+        "price": "$59.99",
+        "badge": "",
+        "detail": ""
+      },
+      {
+        "package": "Better",
+        "price": "$79.99",
+        "badge": "$10 OFF",
+        "detail": ""
+      },
+      {
+        "package": "Best",
+        "price": "$89.99",
+        "badge": "$10 OFF",
+        "detail": ""
+      },
+      {
+        "package": "Full Synthetic",
+        "price": "$99.99",
+        "badge": "",
+        "detail": ""
+      }
+    ],
+    "note": "$10 off our Better or Best oil change packages. Most cars, see store for details."
   },
   "hours": [
     {
@@ -204,22 +236,6 @@
     }
   ],
   "pricing": [
-    {
-      "service": "Good oil change",
-      "price": "$59.99"
-    },
-    {
-      "service": "Better oil change",
-      "price": "$79.99"
-    },
-    {
-      "service": "Best oil change",
-      "price": "$89.99"
-    },
-    {
-      "service": "Full synthetic oil change",
-      "price": "$99.99"
-    },
     {
       "service": "2-wheel alignment",
       "price": "$89.99"
