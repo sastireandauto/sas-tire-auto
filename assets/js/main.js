@@ -169,20 +169,26 @@
       return '<div class="price-row"><span class="svc">' + esc(p.service) + '</span><span class="dots"></span><span class="amt">' + esc(p.price) + "</span></div>";
     }).join(""));
 
-    // locations
+    // locations (wording adapts to one shop or several)
+    var multi = locs.length > 1;
+    bind("locationsNav", multi ? "Locations" : "Location");
+    bind("locationsHeading", multi ? "Locations" : "Location");
+    bind("locationsEyebrow", multi ? locs.length + " locations" : "Visit us in " + (primary ? primary.city : "Elkhart"));
     list("locations", locs.map(function (l, i) {
-      return '<div class="loc-card reveal' + (l === primary ? " is-active" : "") + '" role="button" tabindex="0" data-loc="' + i + '" style="--d:' + (i * 0.1) + 's">' +
-        '<div class="loc-card-top"><h3>' + esc(l.name) + "</h3>" + (l.primary ? '<span class="loc-tag">Main shop</span>' : "") + "</div>" +
+      return '<div class="loc-card reveal' + (multi && l === primary ? " is-active" : "") + '"' + (multi ? ' role="button" tabindex="0"' : "") + ' data-loc="' + i + '" style="--d:' + (i * 0.1) + 's">' +
+        '<div class="loc-card-top"><h3>' + esc(l.name) + "</h3>" + (multi && l.primary ? '<span class="loc-tag">Main shop</span>' : "") + "</div>" +
         "<address>" + esc(l.street) + "<br>" + esc(l.city + ", " + l.state + " " + l.zip) + "</address>" +
+        (multi ? "" : '<p class="loc-hours">' + icon("i-clock") + "<span>" + esc(summarizeHours(hours)) + ' <span class="status-pill" data-status></span></span></p>') +
         '<div class="loc-actions"><a class="btn btn-dark btn-sm" href="' + telHref(l.phone) + '">' + icon("i-phone") + esc(l.phone) + "</a>" +
         '<a class="btn btn-ghost btn-sm" href="' + dirUrl(l) + '" target="_blank" rel="noopener">' + icon("i-nav") + "Directions</a></div></div>";
     }).join(""));
     list("footerLocations", locs.map(function (l) {
       return "<li><strong>" + esc(l.name) + "</strong><br>" + esc(fullAddress(l)) + '<br><a href="' + telHref(l.phone) + '">' + esc(l.phone) + "</a></li>";
     }).join(""));
+    renderStatus(hours); // fill the status pill on the location card
     var map = $("[data-map]");
     if (map && primary) map.src = mapEmbed(primary);
-    $$(".loc-card").forEach(function (card) {
+    if (multi) $$(".loc-card").forEach(function (card) {
       var pick = function (e) {
         if (e.target.closest("a")) return;
         var l = locs[+card.getAttribute("data-loc")];

@@ -85,7 +85,7 @@
         <li><a href="#specials">Specials</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#locations">Locations</a></li>
+        <li><a href="#locations" data-bind="locationsNav">Location</a></li>
         <li class="nav-cta-mobile"><a class="btn btn-amber btn-block" href="#quote">Request a Quote</a></li>
         <li class="nav-cta-mobile"><a class="btn btn-ghost btn-block" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg><span data-bind="phone">(574) 333-3837</span></a></li>
       </ul>
@@ -282,7 +282,7 @@
         <div class="about-body" data-bind-paragraphs="aboutBody"></div>
         <div class="about-ctas">
           <a class="btn btn-amber" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Talk to our team</a>
-          <a class="btn btn-ghost" href="#locations">Find a location</a>
+          <a class="btn btn-ghost" href="#locations">Find the shop</a>
         </div>
       </div>
     </div>
@@ -292,7 +292,7 @@
   <section class="section section-light" id="locations" aria-labelledby="loc-title">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Two Elkhart locations</span>
+        <span class="eyebrow" data-bind="locationsEyebrow">Visit us in Elkhart</span>
         <h2 id="loc-title">Come see us</h2>
       </div>
       <div class="loc-wrap">
@@ -327,7 +327,7 @@
       <p>Owned and operated by <span data-bind="owners">Steve &amp; Amy Stidham</span>. Proudly serving Elkhart since <span data-bind="foundedYear">1992</span>.</p>
     </div>
     <div>
-      <h3>Locations</h3>
+      <h3 data-bind="locationsHeading">Location</h3>
       <ul class="footer-locs" data-list="footerLocations"></ul>
     </div>
     <div>

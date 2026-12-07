@@ -70,22 +70,13 @@
   "hoursNote": "Holiday hours may vary. Call ahead to check.",
   "locations": [
     {
-      "name": "Elkhart North",
+      "name": "SAS Tire & Auto Elkhart",
       "street": "850 W. Bristol Street",
       "city": "Elkhart",
       "state": "IN",
       "zip": "46514",
       "phone": "(574) 333-3837",
       "primary": true
-    },
-    {
-      "name": "Elkhart South",
-      "street": "3526 S. Main Street",
-      "city": "Elkhart",
-      "state": "IN",
-      "zip": "46517",
-      "phone": "(574) 333-3271",
-      "primary": false
     }
   ],
   "specials": [
@@ -295,8 +286,8 @@
       "label": "& OE trained technicians"
     },
     {
-      "value": "2",
-      "label": "Elkhart locations"
+      "value": "Local",
+      "label": "Owned by your Elkhart neighbors"
     },
     {
       "value": "Lifetime",
