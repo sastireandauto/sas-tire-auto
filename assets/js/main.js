@@ -114,7 +114,12 @@
       bind("announcementText", an.text);
       bind("announcementLinkText", an.linkText || "Learn more");
       var al = $("[data-announcement-link]");
-      if (al) { al.hidden = !an.linkUrl; if (an.linkUrl) al.href = an.linkUrl; }
+      if (al) {
+        var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+        var target = String(an.linkUrl || "").split(/[?#]/)[0].toLowerCase();
+        al.hidden = !an.linkUrl || target === here; // no "see specials" link while on the specials page
+        if (an.linkUrl) al.href = an.linkUrl;
+      }
     }
 
     // hours
@@ -156,7 +161,7 @@
         '<div class="special-media">' + (s.image ? '<img src="' + esc(s.image) + '" alt="" loading="lazy" width="600" height="400">' : "") +
         (s.label ? '<span class="special-label">' + esc(s.label) + "</span>" : "") + "</div>" +
         '<div class="special-body"><span class="special-price">' + esc(s.price) + "</span><h3>" + esc(s.title) + "</h3><p>" + esc(s.detail) + "</p>" +
-        '<a class="btn btn-ghost btn-sm" href="#quote" data-claim="' + esc(s.title + " (" + s.price + ")") + '">Claim this deal ' + icon("i-arrow") + "</a></div></article>";
+        '<a class="btn btn-ghost btn-sm" href="quote.html?special=' + encodeURIComponent(s.title + " (" + s.price + ")") + '">Claim this deal ' + icon("i-arrow") + "</a></div></article>";
     }).join(""));
 
     // process
@@ -375,14 +380,9 @@
         .then(function () { submitBtn.disabled = !valid; });
     });
 
-    // "Claim this deal" buttons prefill the notes
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest("[data-claim]"); if (!a) return;
-      var notes = form.querySelector('[name="notes"]');
-      var tag = "Special: " + a.getAttribute("data-claim");
-      if (notes.value.indexOf(tag) === -1) notes.value = (notes.value ? notes.value + "\n" : "") + tag;
-      update();
-    });
+    // "Claim this deal" on the Specials page links here with ?special=... to prefill the notes
+    var special = new URLSearchParams(location.search).get("special");
+    if (special) form.querySelector('[name="notes"]').value = "Special: " + special.slice(0, 120);
     update();
   }
 

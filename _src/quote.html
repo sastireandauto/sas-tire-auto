@@ -1,0 +1,58 @@
+<!--meta {"page": "quote", "title": "Get a Quick Quote | SAS Tire &amp; Auto, Elkhart IN", "desc": "Pick your vehicle and the service you need, then call, text or email your quote request to SAS Tire & Auto.", "cta": false, "extra": ""} -->
+  <!-- PAGE HEADER -->
+  <section class="page-hero carbon">
+    <div class="container">
+      <span class="eyebrow reveal">Quick Quote</span>
+      <h1 class="reveal">Tell us what you need in 30 seconds</h1>
+      <p class="page-hero-intro reveal" data-bind="quoteIntro"></p>
+    </div>
+    <div class="hero-stripe" aria-hidden="true"></div>
+  </section>
+
+<!-- QUICK QUOTE -->
+  <section class="section section-dark quote-section" id="quote" aria-label="Quote request">
+    <div class="container quote-wrap">
+      <div class="quote-intro reveal">
+        <h2 class="quote-side-title">Why ask us?</h2>
+        <ul class="quote-points">
+          <li><svg class="ic"><use href="#i-check"/></svg>No obligation, no pressure</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Estimate before any work begins</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Call, text or email: your choice</li>
+        </ul>
+      </div>
+      <form class="quote-card reveal" id="quote-form" novalidate>
+        <fieldset class="q-step">
+          <legend><span class="q-num">1</span>Your vehicle</legend>
+          <div class="chips" data-list="vehicleTypes" role="radiogroup" aria-label="Vehicle type"></div>
+          <div class="q-row">
+            <label class="field"><span>Year</span><input name="year" inputmode="numeric" maxlength="4" placeholder="2018" autocomplete="off"></label>
+            <label class="field"><span>Make</span><input name="make" placeholder="Ford" autocomplete="off"></label>
+            <label class="field"><span>Model</span><input name="model" placeholder="Escape" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <fieldset class="q-step">
+          <legend><span class="q-num">2</span>What do you need?</legend>
+          <div class="q-services" data-list="quoteServices"></div>
+        </fieldset>
+        <fieldset class="q-step">
+          <legend><span class="q-num">3</span>How can we reach you?</legend>
+          <div class="q-row q-row-2">
+            <label class="field"><span>Name</span><input name="name" autocomplete="name" placeholder="Your name"></label>
+            <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="(574) 555-0123"></label>
+          </div>
+          <label class="field"><span>Anything else? <em>(optional)</em></span><textarea name="notes" rows="2" placeholder="Noise when braking, check engine light, preferred day…"></textarea></label>
+        </fieldset>
+        <div class="q-summary" aria-live="polite">
+          <div class="q-summary-head"><span class="eyebrow">Your summary</span><button type="button" class="link-btn" data-quote-copy><svg class="ic"><use href="#i-copy"/></svg>Copy</button></div>
+          <pre data-quote-summary>Choose a vehicle and at least one service to build your quote request.</pre>
+        </div>
+        <div class="q-actions">
+          <a class="btn btn-amber btn-lg" data-quote-call data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call with this quote</a>
+          <a class="btn btn-light btn-lg" data-quote-sms href="sms:+15743333837"><svg class="ic"><use href="#i-msg"/></svg>Text it to us</a>
+          <a class="btn btn-ghost btn-lg" data-quote-email href="#" hidden><svg class="ic"><use href="#i-mail"/></svg>Email it</a>
+          <button class="btn btn-ghost btn-lg" type="submit" data-quote-submit hidden><svg class="ic"><use href="#i-arrow"/></svg>Send request</button>
+        </div>
+        <p class="q-status" data-quote-status role="status"></p>
+      </form>
+    </div>
+  </section>

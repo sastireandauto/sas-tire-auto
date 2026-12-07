@@ -16,7 +16,9 @@ Everything editable lives in [`content.json`](content.json). You can also edit t
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The homepage layout |
+| `index.html` | Home page (headline, hours, call / quote / directions) |
+| `services.html`, `tires.html`, `specials.html`, `pricing.html`, `about.html`, `location.html`, `quote.html` | One page per menu item |
+| `_src/` | Page sources and shared header/footer. After changing layout, run `python _src/build.py` |
 | `content.json` | All shop details: phone, hours, locations, specials, services, prices |
 | `admin.html` | Owner editor that saves `content.json` to GitHub |
 | `assets/css/styles.css` | Styles |
