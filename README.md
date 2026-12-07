@@ -15,7 +15,7 @@ GitHub key, locked with the editor password. Don't edit it by hand.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page: hero, shortcut tiles, oil changes, tire finder, specials |
+| `index.html` | Home page: hero, tire finder, shortcut tiles, oil changes, specials |
 | `services.html`, `quote.html`, `pricing.html`, `about.html`, `location.html` | Their own pages, linked from the section bar |
 | `tires.html`, `specials.html` | Old addresses that forward to that section of the home page |
 | `_src/` | Page source and shared header/footer. After changing layout, run `python _src/build.py` |
@@ -26,7 +26,7 @@ GitHub key, locked with the editor password. Don't edit it by hand.
 
 ## Page layout
 
-The home page keeps the essentials: hero, shortcut tiles, oil changes, the tire finder and specials. Services, Quick Quote, Prices, About and Hours & Location are their own pages. A section bar under the header (swipeable on phones) links to everything and highlights where you are.
+The home page keeps the essentials: hero, the tire finder (first thing under the hero), shortcut tiles, oil changes and specials. Services, Quick Quote, Prices, About and Hours & Location are their own pages. A section bar under the header (swipeable on phones) links to everything and highlights where you are.
 
 Tapping a service card, a special, or an oil change package opens the Quick Quote with that choice filled in.
 

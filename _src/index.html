@@ -28,6 +28,7 @@
         <p class="hero-sub reveal" data-bind="subheadline">Family-owned and operated in Elkhart since 1992.</p>
         <div class="hero-ctas reveal">
           <a class="btn btn-amber btn-lg" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call <span data-bind="phone">(574) 333-3837</span></a>
+          <a class="btn btn-light btn-lg" href="index.html?go=tires" data-tire-nav><svg class="ic"><use href="#s-tire"/></svg>Shop Tires</a>
           <a class="btn btn-light btn-lg" href="quote.html"><svg class="ic"><use href="#i-cal"/></svg>Get a Quick Quote</a>
           <a class="btn btn-link btn-lg" data-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=850+W+Bristol+St+Elkhart+IN+46514" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a>
         </div>
@@ -54,6 +55,37 @@
       </aside>
     </div>
     <div class="hero-stripe" aria-hidden="true"></div>
+  </section>
+
+<!-- TIRE FINDER -->
+  <section class="section section-dark tires-section" id="tires" aria-labelledby="tires-title" data-tire-finder hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Tire finder</span>
+        <h2 id="tires-title" data-bind="tireTitle">Shop tires for your vehicle</h2>
+        <p data-bind="tireIntro"></p>
+      </div>
+      <ul class="tire-steps tire-steps-row reveal">
+        <li><span>1</span>Enter your vehicle or tire size</li>
+        <li><span>2</span>Compare brands &amp; prices</li>
+        <li><span>3</span>Request your tires &amp; install</li>
+      </ul>
+      <div class="tire-widget-card reveal">
+        <div id="tireconnect" class="tire-widget" aria-live="polite">
+          <div class="tire-loading" data-tire-loading>
+            <svg class="tire-spin" aria-hidden="true"><use href="#s-tire"/></svg>
+            <span>Loading tire search…</span>
+          </div>
+        </div>
+        <div class="tire-fallback" data-tire-fallback hidden>
+          <p>The tire search isn't loading right now. Call us and we'll price tires for you, or try our supplier's tire finder.</p>
+          <div class="tire-fallback-actions">
+            <a class="btn btn-amber" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call for tire prices</a>
+            <a class="btn btn-ghost" data-tire-fallback-link href="https://capitaltire.net/tirefinder" target="_blank" rel="noopener">Open tire finder ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
 <!-- QUICK JUMP -->
@@ -84,37 +116,6 @@
       <div class="oil-actions reveal">
         <a class="btn btn-dark btn-lg" data-booking href="https://myalp.io/eb4izs" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Book an oil change</a>
         <a class="btn btn-ghost btn-lg" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call the shop</a>
-      </div>
-    </div>
-  </section>
-
-<!-- TIRE FINDER -->
-  <section class="section section-dark tires-section" id="tires" aria-labelledby="tires-title" data-tire-finder hidden>
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Tire finder</span>
-        <h2 id="tires-title" data-bind="tireTitle">Shop tires for your vehicle</h2>
-        <p data-bind="tireIntro"></p>
-      </div>
-      <ul class="tire-steps tire-steps-row reveal">
-        <li><span>1</span>Enter your vehicle or tire size</li>
-        <li><span>2</span>Compare brands &amp; prices</li>
-        <li><span>3</span>Request your tires &amp; install</li>
-      </ul>
-      <div class="tire-widget-card reveal">
-        <div id="tireconnect" class="tire-widget" aria-live="polite">
-          <div class="tire-loading" data-tire-loading>
-            <svg class="tire-spin" aria-hidden="true"><use href="#s-tire"/></svg>
-            <span>Loading tire search…</span>
-          </div>
-        </div>
-        <div class="tire-fallback" data-tire-fallback hidden>
-          <p>The tire search isn't loading right now. Call us and we'll price tires for you, or try our supplier's tire finder.</p>
-          <div class="tire-fallback-actions">
-            <a class="btn btn-amber" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call for tire prices</a>
-            <a class="btn btn-ghost" data-tire-fallback-link href="https://capitaltire.net/tirefinder" target="_blank" rel="noopener">Open tire finder ↗</a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
