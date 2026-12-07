@@ -103,6 +103,13 @@
     }
   ],
   "specialsFinePrint": "Not valid with other discounts.",
+  "tireFinder": {
+    "enabled": true,
+    "title": "Shop tires for your vehicle",
+    "intro": "Search by vehicle or tire size, compare brands and prices, and request your tires online. We'll also run multiple tire searches for you to get you the best possible price.",
+    "apiKey": "084552ed15f6b96d95efd83c08b3a8f8",
+    "fallbackUrl": "https://capitaltire.net/tirefinder"
+  },
   "serviceCategories": [
     {
       "id": "tires",

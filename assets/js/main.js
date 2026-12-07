@@ -199,10 +199,57 @@
       card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
     });
 
+    initTireFinder(c.tireFinder);
     initTabs();
     initQuote(c, services, cats, b);
     initSpotlight();
     initReveal();
+  }
+
+  /* ---------- tire finder (TireConnect widget, loaded when scrolled near) ---------- */
+  function initTireFinder(tf) {
+    var sec = $("[data-tire-finder]");
+    if (!sec) return;
+    var on = !!(tf && tf.enabled && tf.apiKey);
+    sec.hidden = !on;
+    setAll("[data-tire-nav]", function (el) { el.hidden = !on; });
+    if (!on) return;
+    bind("tireTitle", tf.title);
+    bind("tireIntro", tf.intro);
+    var fbLink = $("[data-tire-fallback-link]");
+    if (fbLink) { if (tf.fallbackUrl) fbLink.href = tf.fallbackUrl; else fbLink.hidden = true; }
+    var started = false;
+    function fail() {
+      var l = $("[data-tire-loading]"); if (l) l.remove();
+      $("#tireconnect").style.minHeight = "0";
+      $("[data-tire-fallback]").hidden = false;
+    }
+    function start() {
+      if (started) return; started = true;
+      var s = document.createElement("script");
+      s.src = "https://app.tireconnect.ca/js/widget.js";
+      s.async = true;
+      var timer = setTimeout(fail, 15000);
+      s.onload = function () {
+        try {
+          window.TCWidget.init({ apikey: tf.apiKey, container: "tireconnect" });
+          var box = $("#tireconnect");
+          var done = function () {
+            var real = Array.prototype.some.call(box.children, function (c) { return !c.hasAttribute("data-tire-loading"); });
+            if (real) { clearTimeout(timer); var l = $("[data-tire-loading]"); if (l) l.remove(); mo.disconnect(); }
+          };
+          var mo = new MutationObserver(done);
+          mo.observe(box, { childList: true });
+          done();
+        } catch (e) { clearTimeout(timer); fail(); }
+      };
+      s.onerror = function () { clearTimeout(timer); fail(); };
+      document.body.appendChild(s);
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "600px 0px" });
+      io.observe(sec);
+    } else start();
   }
 
   /* ---------- tabs ---------- */
@@ -354,6 +401,17 @@
       document.body.classList.toggle("nav-open", open);
     });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+    // In-page links scroll without changing the URL hash: the TireConnect widget keeps its own state in the hash.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      var id = a.getAttribute("href").slice(1);
+      var target = id ? document.getElementById(id) : document.body;
+      if (!target) return;
+      e.preventDefault();
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
     window.addEventListener("resize", function () { if (window.innerWidth >= 1080) close(); });
 

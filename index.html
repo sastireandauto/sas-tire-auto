@@ -82,6 +82,7 @@
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <ul>
         <li><a href="#services">Services</a></li>
+        <li data-tire-nav hidden><a href="#tires">Tires</a></li>
         <li><a href="#specials">Specials</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="#about">About</a></li>
@@ -179,6 +180,39 @@
       </div>
       <div class="tabs reveal" role="tablist" aria-label="Service categories" data-list="serviceTabs"></div>
       <div class="services-grid" data-list="services" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- TIRE FINDER -->
+  <section class="section section-dark tires-section" id="tires" aria-labelledby="tires-title" data-tire-finder hidden>
+    <div class="container">
+      <div class="tires-head">
+        <div class="section-head section-head-left reveal">
+          <span class="eyebrow">Tire Finder</span>
+          <h2 id="tires-title" data-bind="tireTitle">Shop tires for your vehicle</h2>
+          <p data-bind="tireIntro"></p>
+        </div>
+        <ul class="tire-steps reveal">
+          <li><span>1</span>Enter your vehicle or tire size</li>
+          <li><span>2</span>Compare brands &amp; prices</li>
+          <li><span>3</span>Request your tires &amp; install</li>
+        </ul>
+      </div>
+      <div class="tire-widget-card reveal">
+        <div id="tireconnect" class="tire-widget" aria-live="polite">
+          <div class="tire-loading" data-tire-loading>
+            <svg class="tire-spin" aria-hidden="true"><use href="#s-tire"/></svg>
+            <span>Loading tire search…</span>
+          </div>
+        </div>
+        <div class="tire-fallback" data-tire-fallback hidden>
+          <p>The tire search isn't loading right now. Call us and we'll price tires for you, or try our supplier's tire finder.</p>
+          <div class="tire-fallback-actions">
+            <a class="btn btn-amber" data-tel href="tel:+15743333837"><svg class="ic"><use href="#i-phone"/></svg>Call for tire prices</a>
+            <a class="btn btn-ghost" data-tire-fallback-link href="https://capitaltire.net/tirefinder" target="_blank" rel="noopener">Open tire finder ↗</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -338,6 +372,7 @@
       <h3>Quick links</h3>
       <ul class="footer-links">
         <li><a href="#services">Services</a></li>
+        <li data-tire-nav hidden><a href="#tires">Tire finder</a></li>
         <li><a href="#specials">Specials</a></li>
         <li><a href="#quote">Request a quote</a></li>
         <li><a data-booking href="https://myalp.io/eb4izs" target="_blank" rel="noopener">Book online</a></li>

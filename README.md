@@ -29,6 +29,10 @@ By default, the Quick Quote builds a summary that customers can call in, text, o
 To also show an **Email it** button, fill in `business.email`.
 To receive requests by email automatically, create a free form at a service such as Formspree and paste its endpoint URL into `quote.formEndpoint`.
 
+## Tire finder
+
+The Tire Finder section loads the shop's TireConnect widget using `tireFinder.apiKey`. Turn it off with `tireFinder.enabled`. If TireConnect can't load, visitors see a call button and the `fallbackUrl` link.
+
 ## Hours and "Open now"
 
 The open/closed badge is calculated from `hours` in Eastern Time (Elkhart). Use times like `8:00 AM` and `5:30 PM`, or tick **Closed all day**.

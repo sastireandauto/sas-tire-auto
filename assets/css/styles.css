@@ -318,6 +318,28 @@ p { margin: 0 0 1em; }
 .service-card.is-entering { animation: cardIn .45s var(--ease) both; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.98); } }
 
+/* ---------- tire finder ---------- */
+.tires-section { background:
+  radial-gradient(800px 400px at 100% 0%, rgba(245,184,46,.09), transparent 60%),
+  linear-gradient(180deg, #15181c, var(--bg)); border-top: 1px solid var(--line); }
+.tires-head { display: grid; gap: 1.5rem 3rem; align-items: end; margin-bottom: 2rem; }
+@media (min-width: 960px) { .tires-head { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+.tires-head .section-head { margin-bottom: 0; }
+.tire-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.tire-steps li { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-weight: 600; }
+.tire-steps span { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--amber); color: var(--ink); font-family: var(--font-display); font-weight: 800; }
+.tire-widget-card { position: relative; border-radius: 20px; background: #fff; color: var(--ink); padding: clamp(.75rem, 2vw, 1.5rem); box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(245,184,46,.35); overflow: hidden; }
+.tire-widget-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: repeating-linear-gradient(-45deg, var(--amber) 0 12px, var(--ink) 12px 24px); }
+.tire-widget { min-height: 420px; max-width: 100%; overflow-x: auto; }
+.tire-widget iframe { max-width: 100%; }
+.tire-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; min-height: 420px; color: var(--ink-muted); font-weight: 600; }
+.tire-spin { width: 56px; height: 56px; color: var(--amber-lo); animation: spin 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tire-fallback { text-align: center; padding: 2.5rem 1rem; }
+.tire-fallback p { color: var(--ink-muted); max-width: 520px; margin: 0 auto 1.25rem; }
+.tire-fallback-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+.tire-fallback .btn-ghost { --b-fg: var(--ink); --b-bd: rgba(22,24,28,.2); }
+
 /* ---------- specials ---------- */
 .specials-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .special-card { position: relative; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--line-strong); display: flex; flex-direction: column; transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; }

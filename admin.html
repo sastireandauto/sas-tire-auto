@@ -134,20 +134,21 @@
     business: "Shop info", name: "Shop name", fullName: "Full shop name", tagline: "Tagline", headline: "Big headline",
     subheadline: "Text under the headline", phone: "Main phone number", email: "Email for quote requests", bookingUrl: "Online booking link",
     foundedYear: "Year founded", owners: "Owners", badges: "Hero badges", trust: "Stats strip", value: "Big text", label: "Label",
-    announcement: "Announcement bar", enabled: "Show the announcement bar", text: "Message", linkText: "Link text", linkUrl: "Link goes to",
+    announcement: "Announcement bar", enabled: "Show this on the website", text: "Message", linkText: "Link text", linkUrl: "Link goes to",
     hours: "Weekly hours", day: "Day", open: "Opens", close: "Closes", closed: "Closed all day", hoursNote: "Note under hours",
     locations: "Locations", street: "Street", city: "City", state: "State", zip: "ZIP", primary: "Main shop (used for map & directions)",
     specials: "Specials", title: "Title", price: "Price", detail: "Details", image: "Image path", specialsFinePrint: "Fine print under specials",
     serviceCategories: "Service categories (tabs)", id: "ID (short, no spaces)", services: "Services", icon: "Icon", category: "Category", description: "Description",
     pricing: "Price list", service: "Service", pricingNote: "Note about prices", about: "About section", body: "About text",
-    process: "\"Show & Tell\" steps", quote: "Quick Quote form", vehicleTypes: "Vehicle types", formEndpoint: "Form endpoint (optional)", intro: "Intro text"
+    process: "\"Show & Tell\" steps", tireFinder: "Tire finder (TireConnect)", apiKey: "TireConnect API key", fallbackUrl: "Backup tire finder link", quote: "Quick Quote form", vehicleTypes: "Vehicle types", formEndpoint: "Form endpoint (optional)", intro: "Intro text"
   };
   var HINTS = {
     headline: "The last sentence shows in gold.", phone: "Shown everywhere and used for tap-to-call.",
     email: "Leave blank to hide the Email button on the quote form.", open: "Like 8:00 AM", close: "Like 5:00 PM",
     linkUrl: "Use #specials, #services, #quote, or a full web address.", image: "Example: assets/img/brakes-600.jpg",
     body: "Leave a blank line between paragraphs.", formEndpoint: "Optional. A Formspree (or similar) URL to receive quote requests by email.",
-    bookingUrl: "Where the Book Online buttons go."
+    bookingUrl: "Where the Book Online buttons go.",
+    apiKey: "From your TireConnect account. Leave as is unless TireConnect gives you a new one.", fallbackUrl: "Shown if the tire search can\u2019t load."
   };
   var LONG = ["subheadline", "text", "detail", "description", "body", "intro", "headline", "pricingNote"];
   var ICONS = ["diagnostics", "brakes", "tire", "oil", "alignment", "suspension", "engine", "electrical", "exhaust", "ac", "fluids", "safety"];
@@ -157,6 +158,7 @@
     ["Shop info", ["business", "badges", "trust"]],
     ["Locations", ["locations"]],
     ["Services", ["services", "serviceCategories"]],
+    ["Tire finder", ["tireFinder"]],
     ["Prices", ["pricing", "pricingNote"]],
     ["About", ["about", "process"]],
     ["Quote form", ["quote"]]
