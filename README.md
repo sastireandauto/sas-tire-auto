@@ -16,8 +16,9 @@ Everything editable lives in [`content.json`](content.json). You can also edit t
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole website on one page: hero, shortcut tiles, oil changes, tire finder, specials, services, quick quote, prices, about, hours & location |
-| `services.html`, `tires.html`, `specials.html`, `pricing.html`, `about.html`, `location.html`, `quote.html` | Old page addresses. They now just forward to the matching section of the home page |
+| `index.html` | Home page: hero, shortcut tiles, oil changes, tire finder, specials |
+| `services.html`, `quote.html`, `pricing.html`, `about.html`, `location.html` | Their own pages, linked from the section bar |
+| `tires.html`, `specials.html` | Old addresses that forward to that section of the home page |
 | `_src/` | Page source and shared header/footer. After changing layout, run `python _src/build.py` |
 | `content.json` | All shop details: phone, hours, locations, specials, services, prices |
 | `admin.html` | Owner editor that saves `content.json` to GitHub |
@@ -27,9 +28,9 @@ Everything editable lives in [`content.json`](content.json). You can also edit t
 
 ## Page layout
 
-Everything is on the home page. Right under the hero, shortcut tiles (Oil change, Shop tires, Brakes, Specials, Quick quote, Hours & directions) jump straight to each section, and a section bar under the header stays on screen while scrolling (swipeable on phones) and highlights where you are.
+The home page keeps the essentials: hero, shortcut tiles, oil changes, the tire finder and specials. Services, Quick Quote, Prices, About and Hours & Location are their own pages. A section bar under the header (swipeable on phones) links to everything and highlights where you are.
 
-Tapping a service card, a special, or an oil change package fills in the Quick Quote form with that choice.
+Tapping a service card, a special, or an oil change package opens the Quick Quote with that choice filled in.
 
 ## Oil changes
 

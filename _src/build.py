@@ -1,9 +1,12 @@
 """Build the site's HTML pages from _src/.
 
-The whole site is one page: _src/index.html starts with a <!--meta {...} --> line, followed by
-the page's <main> content. _layout.html holds the shared header, section bar, footer and scripts.
-The old separate pages (services.html, tires.html...) are written as tiny redirects to the
-matching section of the home page, so old links and bookmarks still work.
+Each page in _src/<name>.html starts with a <!--meta {...} --> line, followed by the page's
+<main> content. _layout.html holds the shared header, section bar, footer and scripts.
+
+The home page holds the hero, shortcuts, oil changes, tire finder and specials. Links to those
+are written as index.html?go=<section>; on the home page itself they become #<section> jumps.
+Services, quote, pricing, about and location are their own pages. The old tires.html and
+specials.html addresses are written as tiny redirects to the matching home page section.
 
 Run from the repository root:   python _src/build.py
 
@@ -32,13 +35,18 @@ for src in sorted(SRC.glob("*.html")):
             .replace("{{HEAD_EXTRA}}", meta.get("extra", ""))
             .replace("{{PAGE}}", meta["page"])
             .replace("{{BODY}}", body.rstrip()))
+    page = meta["page"]
+    if page == "home":
+        html = html.replace('href="index.html?go=', 'href="#').replace('<a class="brand" href="index.html"', '<a class="brand" href="#top"')
+    else:
+        # light up this page in the section bar
+        html = html.replace('data-jump="%s">' % page, 'data-jump="%s" class="is-active" aria-current="page">' % page)
     assert "{{" not in html, src.name
     (ROOT / src.name).write_text(html, encoding="utf-8", newline="\n")
     built.append(src.name)
 
 # Old page -> section of the home page. Query strings (like ?service=Brake%20Repair) are kept.
-REDIRECTS = {"services": "services", "tires": "tires", "specials": "specials", "pricing": "pricing",
-             "about": "about", "location": "location", "quote": "quote"}
+REDIRECTS = {"tires": "tires", "specials": "specials"}
 STUB = """<!DOCTYPE html>
 <html lang="en">
 <head>

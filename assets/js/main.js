@@ -138,6 +138,8 @@
         var target = String(an.linkUrl || "").split(/[?#]/)[0].toLowerCase();
         al.hidden = !an.linkUrl || (target !== "" && target === here);
         if (an.linkUrl) al.href = an.linkUrl;
+        // "#specials" style links point at home page sections: from another page, go there
+        if (/^#\w/.test(an.linkUrl || "") && !document.getElementById(an.linkUrl.slice(1))) al.href = "index.html?go=" + an.linkUrl.slice(1);
       }
     }
 
@@ -259,10 +261,11 @@
   /* ---------- arriving from an old page link (services.html -> index.html?go=services) ---------- */
   function handleArrival() {
     var params = new URLSearchParams(location.search);
-    var go = params.get("go"), service = params.get("service"), special = params.get("special");
-    if (service || special) quoteApi && quoteApi.prefill(service, special);
-    else if (go) setTimeout(function () { goTo(document.getElementById(go === "locations" ? "location" : go), true); }, 60);
-    if (go || service || special) history.replaceState(null, "", location.pathname);
+    var go = params.get("go"), service = params.get("service"), special = params.get("special"), cat = params.get("cat");
+    if (cat) { var tab = $('.tab[data-cat="' + cat + '"]'); if (tab) tab.click(); }
+    if ((service || special) && quoteApi) quoteApi.prefill(service, special);
+    else if (go) setTimeout(function () { goTo(document.getElementById(go), true); }, 60);
+    if (go || service || special || cat) history.replaceState(null, "", location.pathname);
   }
 
   /* ---------- tire finder (TireConnect widget, loaded when scrolled near) ---------- */
@@ -476,7 +479,16 @@
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
       // service cards, specials and oil packages fill in the quote form
       var pre = e.target.closest("[data-service], [data-special]");
-      if (pre && quoteApi) { e.preventDefault(); quoteApi.prefill(pre.getAttribute("data-service"), pre.getAttribute("data-special")); return; }
+      if (pre) {
+        e.preventDefault();
+        var svc = pre.getAttribute("data-service"), deal = pre.getAttribute("data-special");
+        if (quoteApi) quoteApi.prefill(svc, deal);
+        else { // the quote form lives on its own page
+          var q = new URLSearchParams(); if (svc) q.set("service", svc); if (deal) q.set("special", deal);
+          location.href = "quote.html?" + q.toString();
+        }
+        return;
+      }
       var a = e.target.closest('a[href^="#"]');
       if (!a) return;
       var id = a.getAttribute("href").slice(1);
