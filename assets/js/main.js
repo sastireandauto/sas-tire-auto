@@ -1,0 +1,376 @@
+/* SAS Tire & Auto — renders the page from content.json and wires up interactions. */
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  var SHOP_TZ = "America/Indiana/Indianapolis";
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var icon = function (id, cls) { return '<svg class="' + (cls || "ic") + '" aria-hidden="true"><use href="#' + id + '"/></svg>'; };
+  var telHref = function (p) { var d = String(p || "").replace(/\D/g, ""); if (d.length === 10) d = "1" + d; return "tel:+" + d; };
+  var smsNumber = function (p) { var d = String(p || "").replace(/\D/g, ""); if (d.length === 10) d = "1" + d; return "+" + d; };
+  var fullAddress = function (l) { return l.street + ", " + l.city + ", " + l.state + " " + l.zip; };
+  var dirUrl = function (l) { return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(fullAddress(l)); };
+  var mapEmbed = function (l) { return "https://www.google.com/maps?q=" + encodeURIComponent(fullAddress(l)) + "&output=embed"; };
+  var shortDay = function (d) { return String(d).slice(0, 3); };
+
+  function setAll(sel, fn) { $$(sel).forEach(fn); }
+  function bind(key, value) { setAll('[data-bind="' + key + '"]', function (el) { el.textContent = value == null ? "" : value; }); }
+  function list(key, html) { setAll('[data-list="' + key + '"]', function (el) { el.innerHTML = html; }); }
+
+  /* ---------- hours logic ---------- */
+  function toMin(t) {
+    var m = String(t || "").trim().match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?$/i);
+    if (!m) return null;
+    var h = parseInt(m[1], 10) % 12, mm = parseInt(m[2] || "0", 10);
+    if (m[3].toLowerCase() === "p") h += 12;
+    return h * 60 + mm;
+  }
+  function shopNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: SHOP_TZ, weekday: "long", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      return { day: o.weekday, min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+    } catch (e) { var d = new Date(); return { day: DAYS[d.getDay()], min: d.getHours() * 60 + d.getMinutes() }; }
+  }
+  function hoursFor(hours, day) { for (var i = 0; i < hours.length; i++) if (String(hours[i].day).toLowerCase() === day.toLowerCase()) return hours[i]; return null; }
+  function isOpenDay(h) { return h && !h.closed && toMin(h.open) != null && toMin(h.close) != null; }
+  function computeStatus(hours) {
+    var now = shopNow(), today = hoursFor(hours, now.day);
+    if (isOpenDay(today)) {
+      var o = toMin(today.open), c = toMin(today.close);
+      if (now.min >= o && now.min < c) {
+        return { open: true, text: (c - now.min <= 60 ? "Closing soon · until " : "Open now · until ") + today.close, short: "Open now" };
+      }
+      if (now.min < o) return { open: false, text: "Closed · opens today at " + today.open, short: "Opens " + today.open };
+    }
+    var idx = DAYS.indexOf(now.day);
+    for (var i = 1; i <= 7; i++) {
+      var dn = DAYS[(idx + i) % 7], h = hoursFor(hours, dn);
+      if (isOpenDay(h)) return { open: false, text: "Closed · opens " + (i === 1 ? "tomorrow" : shortDay(dn)) + " " + h.open, short: "Closed now" };
+    }
+    return { open: false, text: "Closed", short: "Closed" };
+  }
+  function summarizeHours(hours) {
+    var groups = [];
+    hours.forEach(function (h) {
+      var key = isOpenDay(h) ? h.open + " – " + h.close : "Closed";
+      var g = groups[groups.length - 1];
+      if (g && g.key === key) g.end = h.day; else groups.push({ key: key, start: h.day, end: h.day });
+    });
+    return groups.filter(function (g) { return g.key !== "Closed"; }).map(function (g) {
+      return (g.start === g.end ? shortDay(g.start) : shortDay(g.start) + "–" + shortDay(g.end)) + " " + g.key;
+    }).join(" · ");
+  }
+  function renderStatus(hours) {
+    var s = computeStatus(hours);
+    setAll("[data-status]", function (el) { el.textContent = s.short; el.classList.toggle("is-open", s.open); el.classList.toggle("is-closed", !s.open); });
+    setAll("[data-status-badge]", function (el) { el.classList.toggle("is-open", s.open); el.classList.toggle("is-closed", !s.open); });
+    setAll("[data-status-text]", function (el) { el.textContent = s.text; });
+    var today = shopNow().day;
+    $$(".hours-list li").forEach(function (li) { li.classList.toggle("is-today", li.getAttribute("data-day") === today); });
+  }
+
+  /* ---------- render ---------- */
+  function render(c) {
+    var b = c.business || {};
+    var locs = c.locations || [];
+    var primary = locs.filter(function (l) { return l.primary; })[0] || locs[0];
+    var cats = c.serviceCategories || [];
+    var catLabel = {}; cats.forEach(function (k) { catLabel[k.id] = k.label; });
+
+    ["name", "fullName", "tagline", "subheadline", "phone", "foundedYear", "owners", "hoursNote", "specialsFinePrint", "pricingNote"].forEach(function (k) {
+      bind(k, b[k] != null ? b[k] : c[k]);
+    });
+    bind("quoteIntro", c.quote && c.quote.intro);
+    bind("aboutTitle", c.about && c.about.title);
+    setAll('[data-bind-paragraphs="aboutBody"]', function (el) {
+      el.innerHTML = String((c.about && c.about.body) || "").split(/\n\s*\n/).map(function (p) { return "<p>" + esc(p.trim()) + "</p>"; }).join("");
+    });
+
+    // headline: last sentence highlighted in amber
+    setAll('[data-bind="headline"]', function (el) {
+      var m = String(b.headline || "").match(/^(.*[.!?])\s+(\S.*)$/);
+      if (m) { el.innerHTML = esc(m[1]) + ' <span class="hl">' + esc(m[2]) + "</span>"; }
+      else el.textContent = b.headline || "";
+    });
+
+    if (b.phone) { setAll("[data-tel]", function (a) { a.href = telHref(b.phone); }); }
+    if (b.bookingUrl) setAll("[data-booking]", function (a) { a.href = b.bookingUrl; });
+    if (primary) {
+      bind("primaryName", primary.name);
+      bind("primaryAddress", fullAddress(primary));
+      bind("primaryAddressShort", primary.street + ", " + primary.city + ", " + primary.state);
+      setAll("[data-directions]", function (a) { a.href = dirUrl(primary); });
+    }
+
+    // announcement
+    var an = c.announcement || {};
+    var anEl = $("[data-announcement]");
+    if (anEl) {
+      anEl.hidden = !(an.enabled && an.text);
+      bind("announcementText", an.text);
+      bind("announcementLinkText", an.linkText || "Learn more");
+      var al = $("[data-announcement-link]");
+      if (al) { al.hidden = !an.linkUrl; if (an.linkUrl) al.href = an.linkUrl; }
+    }
+
+    // hours
+    var hours = c.hours || [];
+    bind("hoursSummary", summarizeHours(hours));
+    var hoursHtml = hours.map(function (h) {
+      return '<li data-day="' + esc(h.day) + '"><span>' + esc(h.day) + "</span>" + (isOpenDay(h) ? "<span>" + esc(h.open) + " – " + esc(h.close) + "</span>" : '<span class="closed">Closed</span>') + "</li>";
+    }).join("");
+    list("hours", hoursHtml);
+    list("footerHours", hours.map(function (h) {
+      return "<li><span>" + esc(shortDay(h.day)) + "</span><span>" + (isOpenDay(h) ? esc(h.open) + " – " + esc(h.close) : "Closed") + "</span></li>";
+    }).join(""));
+    renderStatus(hours);
+    setInterval(function () { renderStatus(hours); }, 60000);
+
+    // badges + trust
+    list("badges", (c.badges || []).map(function (t) { return "<li>" + icon("i-shield") + esc(t) + "</li>"; }).join(""));
+    list("trust", (c.trust || []).map(function (t, i) {
+      return '<div class="trust-item reveal" style="--d:' + (i * 0.08) + 's"><span class="trust-value">' + esc(t.value) + '</span><span class="trust-label">' + esc(t.label) + "</span></div>";
+    }).join(""));
+
+    // services + tabs
+    var services = c.services || [];
+    var tabs = [{ id: "all", label: "All services" }].concat(cats);
+    list("serviceTabs", tabs.map(function (t, i) {
+      var n = t.id === "all" ? services.length : services.filter(function (s) { return s.category === t.id; }).length;
+      return '<button class="tab" role="tab" type="button" data-cat="' + esc(t.id) + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(t.label) + '<span class="count">' + n + "</span></button>";
+    }).join(""));
+    list("services", services.map(function (s, i) {
+      return '<article class="service-card reveal" style="--d:' + ((i % 4) * 0.07) + 's" data-cat="' + esc(s.category) + '">' +
+        '<div class="service-icon">' + icon("s-" + (s.icon || "safety"), "") + "</div>" +
+        "<h3>" + esc(s.title) + "</h3><p>" + esc(s.description) + "</p>" +
+        (catLabel[s.category] ? '<span class="service-cat">' + esc(catLabel[s.category]) + "</span>" : "") + "</article>";
+    }).join(""));
+
+    // specials
+    list("specials", (c.specials || []).map(function (s, i) {
+      return '<article class="special-card reveal" style="--d:' + (i * 0.1) + 's">' +
+        '<div class="special-media">' + (s.image ? '<img src="' + esc(s.image) + '" alt="" loading="lazy" width="600" height="400">' : "") +
+        (s.label ? '<span class="special-label">' + esc(s.label) + "</span>" : "") + "</div>" +
+        '<div class="special-body"><span class="special-price">' + esc(s.price) + "</span><h3>" + esc(s.title) + "</h3><p>" + esc(s.detail) + "</p>" +
+        '<a class="btn btn-ghost btn-sm" href="#quote" data-claim="' + esc(s.title + " (" + s.price + ")") + '">Claim this deal ' + icon("i-arrow") + "</a></div></article>";
+    }).join(""));
+
+    // process
+    list("process", (c.process || []).map(function (p, i) {
+      return '<li class="reveal" style="--d:' + (i * 0.1) + 's"><h3>' + esc(p.title) + "</h3><p>" + esc(p.description) + "</p></li>";
+    }).join(""));
+
+    // pricing
+    list("pricing", (c.pricing || []).map(function (p) {
+      return '<div class="price-row"><span class="svc">' + esc(p.service) + '</span><span class="dots"></span><span class="amt">' + esc(p.price) + "</span></div>";
+    }).join(""));
+
+    // locations
+    list("locations", locs.map(function (l, i) {
+      return '<div class="loc-card reveal' + (l === primary ? " is-active" : "") + '" role="button" tabindex="0" data-loc="' + i + '" style="--d:' + (i * 0.1) + 's">' +
+        '<div class="loc-card-top"><h3>' + esc(l.name) + "</h3>" + (l.primary ? '<span class="loc-tag">Main shop</span>' : "") + "</div>" +
+        "<address>" + esc(l.street) + "<br>" + esc(l.city + ", " + l.state + " " + l.zip) + "</address>" +
+        '<div class="loc-actions"><a class="btn btn-dark btn-sm" href="' + telHref(l.phone) + '">' + icon("i-phone") + esc(l.phone) + "</a>" +
+        '<a class="btn btn-ghost btn-sm" href="' + dirUrl(l) + '" target="_blank" rel="noopener">' + icon("i-nav") + "Directions</a></div></div>";
+    }).join(""));
+    list("footerLocations", locs.map(function (l) {
+      return "<li><strong>" + esc(l.name) + "</strong><br>" + esc(fullAddress(l)) + '<br><a href="' + telHref(l.phone) + '">' + esc(l.phone) + "</a></li>";
+    }).join(""));
+    var map = $("[data-map]");
+    if (map && primary) map.src = mapEmbed(primary);
+    $$(".loc-card").forEach(function (card) {
+      var pick = function (e) {
+        if (e.target.closest("a")) return;
+        var l = locs[+card.getAttribute("data-loc")];
+        $$(".loc-card").forEach(function (x) { x.classList.toggle("is-active", x === card); });
+        if (map) map.src = mapEmbed(l);
+      };
+      card.addEventListener("click", pick);
+      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
+    });
+
+    initTabs();
+    initQuote(c, services, cats, b);
+    initSpotlight();
+    initReveal();
+  }
+
+  /* ---------- tabs ---------- */
+  function initTabs() {
+    var tabs = $$(".tab");
+    var select = function (tab, focus) {
+      var cat = tab.getAttribute("data-cat");
+      tabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+      if (focus) tab.focus();
+      $$(".service-card").forEach(function (card, i) {
+        var show = cat === "all" || card.getAttribute("data-cat") === cat;
+        card.classList.toggle("is-hidden", !show);
+        card.classList.remove("is-entering");
+        if (show) { void card.offsetWidth; card.style.animationDelay = (i % 6) * 0.04 + "s"; card.classList.add("is-entering", "is-visible"); }
+      });
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t); });
+      t.addEventListener("keydown", function (e) {
+        var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (n) { e.preventDefault(); select(tabs[(i + n + tabs.length) % tabs.length], true); }
+      });
+    });
+  }
+
+  /* ---------- cursor spotlight on cards ---------- */
+  function initSpotlight() {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    $$(".service-card").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+
+  /* ---------- scroll reveal ---------- */
+  function initReveal() {
+    var els = $$(".reveal:not(.is-visible)");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- quick quote ---------- */
+  function initQuote(c, services, cats, b) {
+    var form = $("#quote-form"); if (!form) return;
+    var q = c.quote || {};
+    list("vehicleTypes", (q.vehicleTypes || []).map(function (v, i) {
+      return '<label class="chip"><input type="radio" name="vehicle" value="' + esc(v) + '"><span class="tick">' + icon("i-check", "") + "</span>" + esc(v) + "</label>";
+    }).join(""));
+    var groups = cats.map(function (k) { return { label: k.label, items: services.filter(function (s) { return s.category === k.id; }) }; });
+    var uncategorized = services.filter(function (s) { return !cats.some(function (k) { return k.id === s.category; }); });
+    if (uncategorized.length) groups.push({ label: "Other", items: uncategorized });
+    groups.push({ label: "Not sure?", items: [{ title: "Not sure, need a diagnosis" }] });
+    list("quoteServices", groups.filter(function (g) { return g.items.length; }).map(function (g) {
+      return '<div class="q-group"><div class="q-group-title">' + esc(g.label) + '</div><div class="chips">' + g.items.map(function (s) {
+        return '<label class="chip"><input type="checkbox" name="service" value="' + esc(s.title) + '"><span class="tick">' + icon("i-check", "") + "</span>" + esc(s.title) + "</label>";
+      }).join("") + "</div></div>";
+    }).join(""));
+
+    var out = $("[data-quote-summary]"), status = $("[data-quote-status]");
+    var smsBtn = $("[data-quote-sms]"), emailBtn = $("[data-quote-email]"), submitBtn = $("[data-quote-submit]"), callBtn = $("[data-quote-call]");
+    var phone = b.phone;
+    if (b.email) emailBtn.hidden = false;
+    if (q.formEndpoint) submitBtn.hidden = false;
+
+    var summary = "", valid = false;
+    function update() {
+      $$(".chip", form).forEach(function (ch) { ch.classList.toggle("is-on", ch.querySelector("input").checked); });
+      var fd = new FormData(form);
+      var vehicle = fd.get("vehicle") || "";
+      var ymm = [fd.get("year"), fd.get("make"), fd.get("model")].map(function (x) { return String(x || "").trim(); }).filter(Boolean).join(" ");
+      var svc = fd.getAll("service");
+      var name = String(fd.get("name") || "").trim(), ph = String(fd.get("phone") || "").trim(), notes = String(fd.get("notes") || "").trim();
+      valid = !!(vehicle || ymm) && svc.length > 0;
+      if (!vehicle && !ymm && !svc.length) { summary = ""; out.textContent = "Choose a vehicle and at least one service to build your quote request."; }
+      else {
+        var lines = ["Quote request for " + (b.name || "SAS Tire & Auto")];
+        lines.push("Vehicle: " + ([ymm, vehicle ? "(" + vehicle + ")" : ""].filter(Boolean).join(" ") || "—"));
+        lines.push("Services: " + (svc.length ? svc.join(", ") : "—"));
+        if (name) lines.push("Name: " + name);
+        if (ph) lines.push("Call back: " + ph);
+        if (notes) lines.push("Notes: " + notes);
+        summary = lines.join("\n");
+        out.textContent = summary;
+      }
+      var enc = encodeURIComponent(summary);
+      smsBtn.href = "sms:" + smsNumber(phone) + (summary ? "?&body=" + enc : "");
+      smsBtn.classList.toggle("is-disabled", !valid);
+      if (b.email) { emailBtn.href = "mailto:" + b.email + "?subject=" + encodeURIComponent("Quote request") + "&body=" + enc; emailBtn.classList.toggle("is-disabled", !valid); }
+      submitBtn.disabled = !valid;
+      submitBtn.classList.toggle("is-disabled", !valid);
+      status.textContent = valid ? "" : status.textContent;
+    }
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+
+    function copy(silent) {
+      if (!summary) return Promise.resolve(false);
+      var done = function () { if (!silent) status.textContent = "Summary copied to your clipboard."; return true; };
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(summary).then(done, function () { return false; });
+      var ta = document.createElement("textarea"); ta.value = summary; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove();
+      return Promise.resolve(ok ? done() : false);
+    }
+    $("[data-quote-copy]").addEventListener("click", function () { copy(false); });
+    callBtn.addEventListener("click", function () {
+      if (summary) copy(true).then(function (ok) { status.textContent = ok ? "Calling the shop. Your summary is copied so you have it handy." : "Calling the shop…"; });
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!q.formEndpoint || !valid) return;
+      var fd = new FormData(form);
+      submitBtn.disabled = true; status.textContent = "Sending…";
+      fetch(q.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ summary: summary, name: fd.get("name"), phone: fd.get("phone"), vehicle: fd.get("vehicle"), services: fd.getAll("service").join(", "), notes: fd.get("notes") }) })
+        .then(function (r) { if (!r.ok) throw 0; status.textContent = "Thanks! We got your request and will call you back shortly."; form.reset(); update(); })
+        .catch(function () { status.textContent = "Sorry, that didn't go through. Please call us at " + phone + "."; })
+        .then(function () { submitBtn.disabled = !valid; });
+    });
+
+    // "Claim this deal" buttons prefill the notes
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-claim]"); if (!a) return;
+      var notes = form.querySelector('[name="notes"]');
+      var tag = "Special: " + a.getAttribute("data-claim");
+      if (notes.value.indexOf(tag) === -1) notes.value = (notes.value ? notes.value + "\n" : "") + tag;
+      update();
+    });
+    update();
+  }
+
+  /* ---------- header, nav ---------- */
+  function initChrome() {
+    var header = $(".site-header"), toggle = $(".nav-toggle"), nav = $("#main-nav");
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 10); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    var close = function () { nav.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Open menu"); document.body.classList.remove("nav-open"); };
+    toggle.addEventListener("click", function () {
+      var open = !nav.classList.contains("is-open");
+      if (open) document.documentElement.style.setProperty("--nav-top", header.getBoundingClientRect().bottom + "px");
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("nav-open", open);
+    });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 1080) close(); });
+
+    // active link highlighting
+    if ("IntersectionObserver" in window) {
+      var links = $$('.main-nav a[href^="#"]:not(.btn)');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) links.forEach(function (l) { l.classList.toggle("is-active", l.getAttribute("href") === "#" + en.target.id); });
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      links.forEach(function (l) { var s = $(l.getAttribute("href")); if (s) io.observe(s); });
+    }
+    setAll("[data-year]", function (el) { el.textContent = new Date().getFullYear(); });
+  }
+
+  initChrome();
+  fetch("content.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function (err) {
+      console.error("Could not load content.json", err);
+      initReveal();
+      $$(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
+    });
+})();

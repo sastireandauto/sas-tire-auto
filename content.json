@@ -1,0 +1,318 @@
+{
+  "business": {
+    "name": "SAS Tire & Auto",
+    "fullName": "SAS Tire & Auto Service",
+    "tagline": "Your hometown car care center",
+    "headline": "Honest repairs. Fair prices. Fixed right the first time.",
+    "subheadline": "Family-owned and operated in Elkhart since 1992. ASE and OE trained technicians, transparent \"Show & Tell\" inspections, and a team that will still be here tomorrow.",
+    "phone": "(574) 333-3837",
+    "email": "",
+    "bookingUrl": "https://myalp.io/eb4izs",
+    "foundedYear": "1992",
+    "owners": "Steve & Amy Stidham"
+  },
+  "badges": [
+    "Honest Diagnostics",
+    "Family-Owned & Operated",
+    "Show & Tell Inspections",
+    "Best-Price Tire Search"
+  ],
+  "announcement": {
+    "enabled": true,
+    "text": "Lifetime-warranty brakes installed for $189.99 on most cars. Ask us about it on your next visit!",
+    "linkText": "See specials",
+    "linkUrl": "#specials"
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "open": "8:00 AM",
+      "close": "5:00 PM",
+      "closed": false
+    },
+    {
+      "day": "Tuesday",
+      "open": "8:00 AM",
+      "close": "5:00 PM",
+      "closed": false
+    },
+    {
+      "day": "Wednesday",
+      "open": "8:00 AM",
+      "close": "5:00 PM",
+      "closed": false
+    },
+    {
+      "day": "Thursday",
+      "open": "8:00 AM",
+      "close": "5:00 PM",
+      "closed": false
+    },
+    {
+      "day": "Friday",
+      "open": "8:00 AM",
+      "close": "5:00 PM",
+      "closed": false
+    },
+    {
+      "day": "Saturday",
+      "open": "",
+      "close": "",
+      "closed": true
+    },
+    {
+      "day": "Sunday",
+      "open": "",
+      "close": "",
+      "closed": true
+    }
+  ],
+  "hoursNote": "Holiday hours may vary. Call ahead to check.",
+  "locations": [
+    {
+      "name": "Elkhart North",
+      "street": "850 W. Bristol Street",
+      "city": "Elkhart",
+      "state": "IN",
+      "zip": "46514",
+      "phone": "(574) 333-3837",
+      "primary": true
+    },
+    {
+      "name": "Elkhart South",
+      "street": "3526 S. Main Street",
+      "city": "Elkhart",
+      "state": "IN",
+      "zip": "46517",
+      "phone": "(574) 333-3271",
+      "primary": false
+    }
+  ],
+  "specials": [
+    {
+      "label": "Brake Sale",
+      "title": "Lifetime Warranty Brakes",
+      "price": "$189.99",
+      "detail": "Installed. Most cars, see store for details.",
+      "image": "assets/img/brakes-600.jpg"
+    },
+    {
+      "label": "Oil Change Deal",
+      "title": "Better or Best Oil Change",
+      "price": "$10 OFF",
+      "detail": "Off our Better or Best oil change packages. Most cars, see store for details.",
+      "image": "assets/img/oil-600.jpg"
+    },
+    {
+      "label": "Alignments",
+      "title": "Wheel Alignment",
+      "price": "$25 OFF",
+      "detail": "Most cars, see store for details.",
+      "image": "assets/img/alignment-800.jpg"
+    }
+  ],
+  "specialsFinePrint": "Not valid with other discounts.",
+  "serviceCategories": [
+    {
+      "id": "tires",
+      "label": "Tires & Alignments"
+    },
+    {
+      "id": "brakes",
+      "label": "Brakes & Suspension"
+    },
+    {
+      "id": "engine",
+      "label": "Diagnostics & Engine"
+    },
+    {
+      "id": "maintenance",
+      "label": "Preventative Maintenance"
+    }
+  ],
+  "services": [
+    {
+      "icon": "diagnostics",
+      "title": "Computer Diagnostics",
+      "description": "Check engine light on? We run complete computer diagnostics to find the real problem fast.",
+      "category": "engine"
+    },
+    {
+      "icon": "brakes",
+      "title": "Brake Repair",
+      "description": "Calipers, rotors and brake pads, including our lifetime-warranty brake package.",
+      "category": "brakes"
+    },
+    {
+      "icon": "tire",
+      "title": "Tires & Tire Repair",
+      "description": "New tires, mount & balance, patch, plug and valve stems. We shop several suppliers to get you the best price.",
+      "category": "tires"
+    },
+    {
+      "icon": "oil",
+      "title": "Oil Changes",
+      "description": "Good, Better and Best oil change packages, including full synthetic.",
+      "category": "maintenance"
+    },
+    {
+      "icon": "alignment",
+      "title": "Alignments",
+      "description": "Precision 2-wheel and 4-wheel alignments to save your tires and keep you tracking straight.",
+      "category": "tires"
+    },
+    {
+      "icon": "suspension",
+      "title": "Steering & Suspension",
+      "description": "Shocks, struts, tie rods and more for a safe, smooth ride.",
+      "category": "brakes"
+    },
+    {
+      "icon": "engine",
+      "title": "Engine Repair",
+      "description": "Tune-ups, engine gaskets, and full engine replacements.",
+      "category": "engine"
+    },
+    {
+      "icon": "electrical",
+      "title": "Electrical",
+      "description": "Starters, alternators, wiring, sensors and almost every other electrical issue.",
+      "category": "engine"
+    },
+    {
+      "icon": "exhaust",
+      "title": "Mufflers & Exhaust",
+      "description": "Exhaust system and muffler repair and replacement.",
+      "category": "engine"
+    },
+    {
+      "icon": "ac",
+      "title": "A/C Service",
+      "description": "A/C inspection, evacuation and recharge to keep you cool.",
+      "category": "maintenance"
+    },
+    {
+      "icon": "fluids",
+      "title": "Flush Services",
+      "description": "Transmission, coolant, brake fluid, power steering and differential services.",
+      "category": "maintenance"
+    },
+    {
+      "icon": "safety",
+      "title": "Safety Inspections",
+      "description": "Complete safety analysis and visual inspections, plus your factory maintenance schedule printed out for you.",
+      "category": "maintenance"
+    }
+  ],
+  "pricing": [
+    {
+      "service": "Good oil change",
+      "price": "$59.99"
+    },
+    {
+      "service": "Better oil change",
+      "price": "$79.99"
+    },
+    {
+      "service": "Best oil change",
+      "price": "$89.99"
+    },
+    {
+      "service": "Full synthetic oil change",
+      "price": "$99.99"
+    },
+    {
+      "service": "2-wheel alignment",
+      "price": "$89.99"
+    },
+    {
+      "service": "4-wheel alignment",
+      "price": "$129.99"
+    },
+    {
+      "service": "Mount & balance tire",
+      "price": "$35.00"
+    },
+    {
+      "service": "Tire plug",
+      "price": "$20.00"
+    },
+    {
+      "service": "Brake fluid flush",
+      "price": "$89.99"
+    },
+    {
+      "service": "Differential service",
+      "price": "$89.99"
+    },
+    {
+      "service": "Power steering flush",
+      "price": "$99.99"
+    },
+    {
+      "service": "Coolant flush",
+      "price": "$129.99"
+    },
+    {
+      "service": "Transmission flush",
+      "price": "$189.99"
+    },
+    {
+      "service": "A/C evacuate & recharge",
+      "price": "$220.99"
+    }
+  ],
+  "pricingNote": "Prices are starting prices for most vehicles. Your final price depends on your vehicle. We always give you an estimate before any work begins.",
+  "process": [
+    {
+      "title": "We inspect",
+      "description": "Our trained technicians check your vehicle thoroughly and pinpoint what it actually needs."
+    },
+    {
+      "title": "We show you",
+      "description": "Your mechanic walks you into the shop so you can see the problem for yourself. No guesswork, no pressure."
+    },
+    {
+      "title": "You decide",
+      "description": "You get a clear estimate up front. Nothing happens until you approve it."
+    },
+    {
+      "title": "We fix it right",
+      "description": "We order the parts and get to work, so you're back on the road safely and quickly."
+    }
+  ],
+  "about": {
+    "title": "Owned by your neighbors, Steve & Amy Stidham",
+    "body": "Hello, we're Steve and Amy Stidham, and we live right here in the community with you. You might see us camping, at local high school games, or shopping in town. Our three children go to Concord schools.\n\nOur family has owned and operated a business since 1992. SAS stands for Steve & Amy Stidham, and we're committed to providing the finest automotive repair and customer service in Elkhart. We offer fair, competitive pricing and make sure your car is fixed correctly the first time.\n\nWe're a team of ASE and OE trained and certified technicians, and we'll be here tomorrow. The money you invest in your car stays in our shared community. Your safety and satisfaction come first. We want you and your loved ones to feel secure on the road."
+  },
+  "trust": [
+    {
+      "value": "1992",
+      "label": "Family-owned since"
+    },
+    {
+      "value": "ASE",
+      "label": "& OE trained technicians"
+    },
+    {
+      "value": "2",
+      "label": "Elkhart locations"
+    },
+    {
+      "value": "Lifetime",
+      "label": "Warranty brake package"
+    }
+  ],
+  "quote": {
+    "vehicleTypes": [
+      "Car / Sedan",
+      "SUV / Crossover",
+      "Pickup Truck",
+      "Minivan",
+      "Van / Work Vehicle",
+      "Other"
+    ],
+    "formEndpoint": "",
+    "intro": "Pick your vehicle and what you need. We'll put together a summary you can call, text or email to us. No obligation."
+  }
+}
