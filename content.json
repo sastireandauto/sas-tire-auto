@@ -9,8 +9,7 @@
     "textNumber": "",
     "email": "",
     "bookingUrl": "https://myalp.io/eb4izs",
-    "foundedYear": "1992",
-    "owners": "Steve & Amy Stidham"
+    "foundedYear": "1992"
   },
   "badges": [
     "Honest Diagnostics",
@@ -297,8 +296,8 @@
     }
   ],
   "about": {
-    "title": "Owned by your neighbors, Steve & Amy Stidham",
-    "body": "Hello, we're Steve and Amy Stidham, and we live right here in the community with you. You might see us camping, at local high school games, or shopping in town. Our three children go to Concord schools.\n\nOur family has owned and operated a business since 1992. SAS stands for Steve & Amy Stidham, and we're committed to providing the finest automotive repair and customer service in Elkhart. We offer fair, competitive pricing and make sure your car is fixed correctly the first time.\n\nWe're a team of ASE and OE trained and certified technicians, and we'll be here tomorrow. The money you invest in your car stays in our shared community. Your safety and satisfaction come first. We want you and your loved ones to feel secure on the road."
+    "title": "Family owned and operated since 1992",
+    "body": "SAS Tire & Auto has been a family-owned and operated business in Elkhart since 1992. We're committed to providing the finest automotive repair and customer service in the area, with fair, competitive pricing and repairs done correctly the first time.\n\nOur ASE and OE trained and certified technicians handle everything from tires, brakes and alignments to diagnostics and engine work. Every job starts with our \"Show & Tell\" inspection, so you see what your vehicle needs before any work begins.\n\nAs a locally owned shop, we'll be here tomorrow, and the money you invest in your vehicle stays in our community. Your safety and satisfaction come first. We want you and your loved ones to feel secure on the road."
   },
   "trust": [
     {
@@ -311,7 +310,7 @@
     },
     {
       "value": "Local",
-      "label": "Owned by your Elkhart neighbors"
+      "label": "Locally owned & operated"
     },
     {
       "value": "Lifetime",

@@ -100,7 +100,7 @@
     var cats = c.serviceCategories || [];
     var catLabel = {}; cats.forEach(function (k) { catLabel[k.id] = k.label; });
 
-    ["name", "fullName", "tagline", "subheadline", "phone", "foundedYear", "owners", "hoursNote", "specialsFinePrint", "pricingNote"].forEach(function (k) {
+    ["name", "fullName", "tagline", "subheadline", "phone", "foundedYear", "hoursNote", "specialsFinePrint", "pricingNote"].forEach(function (k) {
       bind(k, b[k] != null ? b[k] : c[k]);
     });
     bind("quoteIntro", c.quote && c.quote.intro);
